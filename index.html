@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Indoorski Bedrijfsapp v26</title>
+<style>
+:root{--text:#251f1d;--muted:#70635e;--line:#ddd3c7;--page:#f7f2ea;--white:#fff;--dark:#2a211f;--burgundy:#8f1832;--red:#c41230;--blue:#1f6ea8;--amber:#b9782d;--green:#287464;--soft:#f1e8dc;--shadow:0 14px 34px rgba(42,33,31,.14)}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:270px 1fr}aside{background:var(--dark);color:white;padding:18px;display:flex;flex-direction:column;gap:14px}.logo strong{font-size:23px;display:block}.logo span,.hint{color:#d9d0c8;font-size:14px;line-height:1.45}.userbox{background:rgba(255,255,255,.08);padding:13px;border-radius:12px;display:grid;gap:7px}.badge{display:inline-flex;width:max-content;padding:5px 10px;border-radius:999px;background:var(--burgundy);font-weight:700;font-size:12px}.badge.manager{background:var(--blue)}nav{display:grid;gap:8px}.nav-button{min-height:46px;border:1px solid rgba(255,255,255,.17);border-radius:10px;background:rgba(255,255,255,.08);color:white;text-align:left;padding:0 12px}.nav-button.active,.nav-button:hover{background:white;color:var(--dark)}.hint{margin-top:auto;background:rgba(255,255,255,.08);border-radius:12px;padding:12px}main{min-width:0;padding:22px}.header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:14px}h1{margin:0 0 7px;font-size:30px}.subtitle{margin:0;color:var(--muted);line-height:1.5}.stats{display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:10px;min-width:280px}.stat,.panel,.card,.notice,.filters,.home-card{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat{padding:12px}.stat span,.card span{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}.stat strong,.card strong{font-size:22px}.screen{display:none}.screen.active{display:block}.notice{border-left:5px solid var(--burgundy);padding:13px 14px;margin-bottom:13px;line-height:1.45;color:var(--muted)}.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.home-card{min-height:150px;padding:17px;text-align:left;border-top:6px solid var(--burgundy);color:var(--text)}.home-card.blue{border-top-color:var(--blue)}.home-card.amber{border-top-color:var(--amber)}.home-card.green{border-top-color:var(--green)}.home-card strong{display:block;font-size:22px;margin-bottom:8px}.home-card span{color:var(--muted);line-height:1.45}.dashboard{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:14px}.dash-title{font-size:28px;margin:0 0 8px}.next-shift{display:grid;gap:8px}.notification-list,.log-list,.task-list{list-style:none;margin:0;padding:14px;display:grid;gap:8px}.notification-list li,.log-list li{border-bottom:1px solid var(--line);padding-bottom:8px;line-height:1.4}.unread{background:#fff6df;border:1px solid #ead3a0;border-radius:10px;padding:10px!important}.filters,.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:13px}.filters{padding:13px}.filters label,.form-grid label,.quick-grid label,.edit-grid label{display:grid;gap:5px;color:var(--muted);font-size:13px}.filters input,.filters select,.form-grid input,.form-grid select,.form-grid textarea,.quick-grid input,.quick-grid select,.edit-grid input,.edit-grid select,.edit-grid textarea,textarea{min-height:40px;border:1px solid #c8bdb0;border-radius:9px;background:white;color:var(--text);padding:0 9px}.button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:white;color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 13px}.button.primary{background:var(--burgundy);border-color:var(--burgundy);color:white}.button.blue{background:var(--blue);border-color:var(--blue);color:white}.button.green{background:var(--green);border-color:var(--green);color:white}.button.amber{background:var(--amber);border-color:var(--amber);color:white}.button.danger{background:var(--red);border-color:var(--red);color:white}.button:disabled,input:disabled,select:disabled,textarea:disabled{cursor:not-allowed;opacity:.62}.quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:end}.edit-panel{display:none;border-left:5px solid var(--blue);margin-bottom:13px}.edit-panel.show{display:block}.edit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-items:end}.edit-grid textarea{min-height:40px;padding:9px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:13px}.day-head{text-align:center;font-weight:700;color:var(--muted);font-size:13px;padding:6px}.cal-day{min-height:118px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:grid;align-content:start;gap:6px}.cal-day.muted{opacity:.45;box-shadow:none}.cal-day.warning{outline:2px solid var(--amber)}.cal-day strong{color:var(--burgundy);font-size:14px}.shift-pill{border:1px solid var(--line);border-left:4px solid var(--burgundy);background:var(--soft);border-radius:9px;padding:7px;font-size:12px;line-height:1.35}.shift-pill.manager{border-left-color:var(--blue)}.shift-pill.open{border-left-color:var(--green);background:#edf7f1}.shift-pill:hover{filter:brightness(.97);transform:translateY(-1px)}.table-scroll{overflow-x:auto}.panel{overflow:hidden}.panel-pad{padding:14px}table{width:100%;min-width:900px;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eadfd3;color:#3e332f;font-size:13px}td input,td select{width:100%;min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 8px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.card{padding:15px}.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.form-grid textarea{min-height:68px;padding:9px}.clean-list label{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px}.clean-list input{width:18px;height:18px;accent-color:var(--burgundy)}.login-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:linear-gradient(180deg,#f7f2ea,#eee4d8)}.login-screen.hidden{display:none}.login-card{width:min(460px,100%);background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px;display:grid;gap:13px}.login-card h1{font-size:28px;margin:0}.login-card p{margin:0;color:var(--muted);line-height:1.45}.login-card label{display:grid;gap:6px;font-weight:700}.login-card input,.login-card select{min-height:44px;border:1px solid var(--line);border-radius:9px;padding:0 10px}.login-error{min-height:20px;color:var(--red);font-weight:700}.toast{position:fixed;right:18px;bottom:18px;max-width:min(390px,calc(100vw - 36px));background:var(--dark);color:white;border-radius:11px;padding:13px 15px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.small{font-size:13px;color:var(--muted);line-height:1.45}.guest-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.clean-section-title{font-weight:800;color:var(--burgundy);padding:12px 14px 4px;background:white;border-bottom:0!important}.guest-meta label{display:grid;gap:5px;color:var(--muted);font-size:13px}.guest-meta input{min-height:40px;border:1px solid var(--line);border-radius:9px;padding:0 9px}.agreement-card.blue{border-top-color:var(--blue)}.agreement-card.green{border-top-color:var(--green)}.agreement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.agreement-card{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;border-top:5px solid var(--burgundy)}.agreement-card h2{margin:0 0 10px;font-size:20px}.agreement-card ul{margin:0;padding-left:20px;display:grid;gap:8px}.agreement-card li{line-height:1.45;color:var(--muted)}.agreement-card.full{grid-column:1/-1}.agreement-note{font-weight:700;color:var(--burgundy)}.row-actions{display:flex;flex-wrap:wrap;gap:7px}.mobile-only{display:none}
+.manager-day{display:none;margin-bottom:14px}.manager-day.show{display:block}.manager-day-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.today-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.today-list li{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px;line-height:1.4}.agenda-view{grid-template-columns:1fr!important}.agenda-day{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}.agenda-head{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#efe6dc;padding:10px 12px;font-weight:800;color:var(--burgundy)}.agenda-body{display:grid;gap:8px;padding:10px}.agenda-shift{display:grid;grid-template-columns:88px 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-left:6px solid var(--burgundy);border-radius:10px;background:#fff;padding:10px}.agenda-shift.manager{border-left-color:var(--blue)}.agenda-shift.bar{border-left-color:var(--amber)}.agenda-shift.open{border-left-color:var(--green);background:#f1f8f3}.agenda-time{font-weight:800;color:var(--dark)}.shift-pill.bar{border-left-color:var(--amber);background:#fff8ed}.notification-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.helper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.helper-card{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px;border-top:5px solid var(--blue)}.helper-card h2{margin:0 0 8px;font-size:19px}.helper-card p{margin:0;color:var(--muted);line-height:1.45}.home-grid.minimal{display:none}.role-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--amber)}.role-dot.manager{background:var(--blue)}.role-dot.open{background:var(--green)}
+
+.season-panel{margin-bottom:13px;border-left:5px solid var(--blue)}
+.season-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:start}
+.season-status{display:grid;gap:7px;line-height:1.45}
+.season-status strong{color:var(--burgundy)}
+.coverage-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.coverage-list li{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px;line-height:1.35}
+.coverage-list .bad{border-left:5px solid var(--red);background:#fff1f1}
+.coverage-list .ok{border-left:5px solid var(--green);background:#f0f8f3}
+.coverage-list .closed{opacity:.7}
+.season-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opening-chip{display:inline-flex;width:max-content;border-radius:999px;background:#efe6dc;color:var(--dark);font-weight:700;padding:5px 10px;font-size:12px}
+
+/* v12 weekplanner: maandag t/m zondag naast elkaar, per dag rollen onder elkaar */
+.week-role-board{display:grid;grid-template-columns:repeat(7,minmax(210px,1fr));gap:10px;margin-bottom:13px;overflow-x:auto;padding-bottom:8px;align-items:stretch}
+.week-day-row{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden;min-width:210px;display:flex;flex-direction:column}
+.week-day-top{display:grid;gap:4px;background:#efe6dc;padding:11px 12px;color:var(--burgundy);font-weight:800;min-height:74px}
+.week-day-top .opening{font-weight:700;color:var(--muted);font-size:12px;line-height:1.35}
+.week-day-top .bar-hours{display:inline-flex;width:max-content;max-width:100%;border-radius:999px;background:white;border:1px solid var(--line);padding:3px 8px;color:var(--dark);font-size:12px;font-weight:800}
+.role-lanes{display:grid;grid-template-columns:1fr;gap:8px;padding:9px;background:#fff;flex:1;align-content:start}
+.role-lane{min-height:92px;border:1px dashed #d4c6b8;border-radius:12px;background:#fbf7f1;padding:8px;display:grid;align-content:start;gap:7px}
+.role-lane.bar-block{min-height:150px;background:#fff9ef;border-top:5px solid var(--amber)}
+.role-lane.manager-block{min-height:112px;border-top:5px solid var(--blue)}
+.role-lane.assistent-block{min-height:112px;border-top:5px solid var(--burgundy)}
+.role-lane.drag-over{outline:3px solid rgba(143,24,50,.24);background:#fff3e8}
+.role-lane-title{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.role-lane-title .count{background:white;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--dark);font-size:11px}
+.block-helper{font-size:12px;color:var(--muted);line-height:1.35;background:white;border:1px solid var(--line);border-radius:8px;padding:6px}
+.quick-block-add{min-height:30px;border-radius:8px;border:1px dashed var(--line);background:white;color:var(--muted);font-size:12px}
+.week-shift-card{border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:10px;background:white;padding:8px;display:grid;gap:6px;line-height:1.35;cursor:grab}
+.week-shift-card.manager{border-left-color:var(--blue)}
+.week-shift-card.assistant{border-left-color:var(--burgundy)}
+.week-shift-card.open{border-left-color:var(--green);background:#f1f8f3}
+.week-shift-card:active{cursor:grabbing}
+.week-shift-card .topline{display:grid;gap:2px;font-weight:800}
+.week-shift-card .topline span:last-child{font-size:12px;color:var(--muted);font-weight:700}
+.week-shift-card .mini-actions{display:flex;flex-wrap:wrap;gap:5px}
+.week-shift-card .mini-actions .button{min-height:29px;padding:0 8px;font-size:12px;border-radius:8px}
+.week-board-note{margin-bottom:10px;padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;background:white;color:var(--muted);line-height:1.45}
+.week-empty{font-size:12px;color:var(--muted);padding:7px;border-radius:8px;background:white;border:1px solid var(--line)}
+.role-dot.assistant{background:var(--burgundy)}
+.shift-pill.assistant{border-left-color:var(--burgundy);background:#fff1f4}
+.agenda-shift.assistant{border-left-color:var(--burgundy)}
+@media(max-width:980px){.role-lanes{grid-template-columns:1fr}.week-day-top{display:grid}}
+
+
+/* v13 compacte weekplanner: alles in één oogopslag zonder horizontaal scrollen */
+.week-role-board.compact-week{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;overflow:visible;padding-bottom:0;margin-bottom:8px}
+.week-role-board.compact-week .week-day-row{min-width:0;border-radius:9px;box-shadow:0 6px 18px rgba(42,33,31,.08)}
+.week-role-board.compact-week .week-day-top{min-height:42px;padding:6px 7px;gap:1px;font-size:12px}
+.week-role-board.compact-week .week-day-top .opening{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week-role-board.compact-week .week-day-top .bar-hours{font-size:10px;padding:2px 5px}
+.week-role-board.compact-week .role-lanes{gap:5px;padding:5px}
+.week-role-board.compact-week .role-lane{min-height:58px;border-radius:8px;padding:5px;gap:4px;border-style:solid}
+.week-role-board.compact-week .role-lane.bar-block{min-height:72px;border-top-width:4px}
+.week-role-board.compact-week .role-lane.manager-block,.week-role-board.compact-week .role-lane.assistent-block{min-height:58px;border-top-width:4px}
+.week-role-board.compact-week .role-lane-title{font-size:10px;letter-spacing:.02em}
+.week-role-board.compact-week .role-lane-title .count{display:none}
+.week-role-board.compact-week .block-helper{display:none}
+.week-role-board.compact-week .quick-block-add{min-height:22px;font-size:10px;padding:0 4px;border-radius:6px}
+.week-role-board.compact-week .week-empty{font-size:10px;padding:4px;border-radius:6px;background:transparent;border:0;color:#9a8d83}
+.week-role-board.compact-week .week-shift-card{border-radius:7px;border-left-width:4px;padding:5px;gap:3px;font-size:11px;line-height:1.15;cursor:pointer}
+.week-role-board.compact-week .week-shift-card .topline{display:block}
+.week-role-board.compact-week .week-shift-card .topline strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week-role-board.compact-week .week-shift-card .topline span{display:block;font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week-role-board.compact-week .week-shift-card .small{font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week-role-board.compact-week .mini-actions{display:flex!important;gap:3px;margin-top:1px}
+.week-role-board.compact-week .mini-actions .button{min-height:20px;min-width:20px;padding:0 5px;font-size:10px;border-radius:5px}
+.week-role-board.compact-week .mini-actions .label-action{min-width:auto}
+@media(max-width:980px){.week-role-board.compact-week{grid-template-columns:repeat(7,minmax(96px,1fr));overflow-x:auto}.week-role-board.compact-week .week-day-row{min-width:96px}}
+
+/* v14: compact operabel weekrooster met duidelijke weeknavigatie */
+.week-switcher{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;margin-bottom:10px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.week-switcher .button{min-height:34px;font-weight:800}
+.week-range-label{min-width:220px;text-align:center;font-weight:900;color:var(--dark);font-size:14px}
+.week-role-board.compact-week{height:calc(100vh - 310px);min-height:430px}
+.week-role-board.compact-week .week-day-row{height:100%;overflow:hidden}
+.week-role-board.compact-week .role-lanes{height:100%;grid-template-rows:1.25fr .8fr .8fr}
+.week-role-board.compact-week .role-lane{overflow:hidden}
+.week-role-board.compact-week .week-shift-card{margin-bottom:3px}
+.week-role-board.compact-week .mini-actions{display:none!important}
+.week-role-board.compact-week .week-shift-card:hover .mini-actions{display:flex!important}
+.week-role-board.compact-week .quick-block-add{display:none}
+.week-role-board.compact-week .role-lane:hover .quick-block-add{display:inline-flex}
+.demo-badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:#f5efe7;border:1px solid var(--line);padding:5px 9px;color:var(--muted);font-size:12px;font-weight:800}
+@media(max-width:1100px){.week-role-board.compact-week{height:auto;min-height:0}.week-switcher{justify-content:flex-start;overflow-x:auto}.week-range-label{min-width:180px}.week-role-board.compact-week .mini-actions{display:flex!important}.week-role-board.compact-week .quick-block-add{display:inline-flex}}
+
+
+@media print{aside,.login-screen,.toolbar,.filters,.notice,.toast,.no-print{display:none!important}.app{display:block}main{padding:0}.screen{display:none!important}#rooster{display:block!important}body{background:white}}@media(max-width:980px){.manager-day-grid,.helper-grid{grid-template-columns:1fr}.agenda-shift{grid-template-columns:1fr}.agreement-grid{grid-template-columns:1fr}.app{grid-template-columns:1fr}aside,main{padding:14px}nav{grid-template-columns:repeat(3,1fr)}.header,.dashboard{display:grid}.stats{min-width:0}.home-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.calendar{grid-template-columns:repeat(2,1fr)}.day-head{display:none}.quick-grid,.edit-grid,.form-grid{grid-template-columns:repeat(2,1fr)}.hint{margin-top:0}}@media(max-width:560px){nav,.filters,.toolbar,.stats,.cards,.quick-grid,.edit-grid,.form-grid{display:grid;grid-template-columns:1fr}.button,.filters label{width:100%}h1{font-size:25px}.calendar{grid-template-columns:1fr}.cal-day{min-height:auto}.desktop-wide{display:none}.mobile-only{display:block}main{padding:12px}aside{padding:12px}}
+
+/* v17: rooster direct bedienbaar */
+.week-role-board.compact-week .mini-actions{display:flex!important}
+.week-role-board.compact-week .quick-block-add{display:inline-flex!important}
+.week-shift-card{cursor:pointer}
+.edit-panel.show{display:block;position:sticky;top:8px;z-index:5;box-shadow:0 18px 42px rgba(42,33,31,.20)}
+.edit-panel h2::after{content:" · wijzigingen worden direct na opslaan verwerkt";font-size:12px;color:var(--muted);font-weight:400}
+
+/* v19: grotere weekplanner en assistent alleen op ingestelde dagen */
+.week-role-board.compact-week{
+  grid-template-columns:repeat(7,minmax(155px,1fr));
+  gap:10px;
+  overflow-x:auto;
+  height:auto;
+  min-height:560px;
+  align-items:stretch;
+}
+.week-role-board.compact-week .week-day-row{
+  min-width:155px;
+  height:auto;
+  min-height:560px;
+  overflow:visible;
+}
+.week-role-board.compact-week .role-lanes{
+  height:auto;
+  min-height:500px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.week-role-board.compact-week .role-lane{
+  overflow:visible;
+  min-height:112px;
+  padding:7px;
+}
+.week-role-board.compact-week .role-lane.bar-block{
+  min-height:210px;
+  flex:1.35 1 auto;
+}
+.week-role-board.compact-week .role-lane.manager-block{
+  min-height:128px;
+  flex:.9 1 auto;
+}
+.week-role-board.compact-week .role-lane.assistant-block{
+  min-height:128px;
+  flex:.9 1 auto;
+}
+.week-role-board.compact-week .week-shift-card{
+  padding:8px;
+  gap:5px;
+  font-size:12px;
+  line-height:1.25;
+  margin-bottom:6px;
+}
+.week-role-board.compact-week .week-shift-card .topline strong{font-size:12px}
+.week-role-board.compact-week .week-shift-card .topline span{font-size:11px!important}
+.week-role-board.compact-week .week-shift-card .small{
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  font-size:11px;
+}
+.week-role-board.compact-week .mini-actions .button{
+  min-height:24px;
+  min-width:24px;
+  font-size:11px;
+}
+.week-role-board.compact-week .quick-block-add{min-height:26px;font-size:11px}
+.week-role-board.compact-week .role-lane.assistant-hidden{display:none}
+@media(max-width:1100px){
+  .week-role-board.compact-week{grid-template-columns:repeat(7,minmax(170px,1fr));min-height:0}
+  .week-role-board.compact-week .week-day-row{min-width:170px;min-height:0}
+}
+
+/* v20: opgeschoonde interface en bewerkbare tekstkaarten */
+.logo span,.hint,#accessNote,.subtitle,.demo-badge,#weekBoardHelp{display:none!important}
+.header{margin-bottom:10px}
+.header h1{font-size:28px;margin-bottom:0}
+.notice{padding:10px 12px;margin-bottom:10px}
+.season-panel h2,.season-panel h3{display:none}
+.season-panel{padding:10px!important}
+.season-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.coverage-list{margin:0;padding-left:18px;font-size:12px;color:var(--muted)}
+.editable-text-toolbar{margin-bottom:12px}
+.editable-active .agreement-card{outline:2px dashed rgba(31,110,168,.35);outline-offset:3px}
+.editable-active .agreement-card:focus{outline:3px solid var(--blue)}
+.editable-help{font-size:12px;color:var(--muted);margin:0 0 8px}
+@media(max-width:980px){.season-grid{grid-template-columns:1fr}.header h1{font-size:25px}}
+
+
+/* v21 mobiele verbeteringen */
+.week-shift-card .filled-label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.week-shift-card .mobile-person{font-size:13px;font-weight:900;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip}
+.week-shift-card .mobile-time{font-size:12px;color:var(--muted);font-weight:800}
+.hours-summary-list{display:grid;gap:8px}
+.hours-person-card{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;background:white;padding:12px}
+.hours-person-card strong{font-size:17px}.hours-person-card .hours-total{font-size:20px;font-weight:900;color:var(--burgundy)}.hours-person-card .small{grid-column:1/-1}
+.clean-accordion{display:grid;gap:10px;padding:14px}
+.clean-group{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
+.clean-group summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:900;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--soft)}
+.clean-group summary::-webkit-details-marker{display:none}
+.clean-group summary .progress{font-size:12px;color:var(--muted);font-weight:800}
+.clean-group[open] summary{border-bottom:1px solid var(--line)}
+.clean-group ul{list-style:none;margin:0;padding:10px;display:grid;gap:8px}
+.clean-group li label{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;line-height:1.35}
+.clean-group input[type=checkbox]{width:18px;height:18px;accent-color:var(--burgundy);flex:0 0 auto}
+@media(max-width:900px){
+  .week-role-board.compact-week{grid-template-columns:1fr;gap:12px;overflow:visible}
+  .week-role-board.compact-week .week-day-row{min-width:0}
+  .week-role-board.compact-week .week-shift-card{padding:9px;gap:5px}
+  .week-role-board.compact-week .week-shift-card .topline strong,.week-shift-card .mobile-person{font-size:14px}
+  .cards{grid-template-columns:1fr 1fr}
+  table{min-width:0}
+  #hoursRows tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:10px}
+  #hoursRows td{border:0;padding:3px 0}
+  #hoursRows td:nth-child(2),#hoursRows td:nth-child(3){font-size:12px;color:var(--muted)}
+  #hoursRows td:nth-child(4){font-weight:900;color:var(--burgundy);text-align:right;grid-row:1/span 2;grid-column:2}
+}
+
+
+
+/* v23 mobiel weekrooster: compacte inklapbare dagen */
+.mobile-week-board{display:none}
+.mobile-week-day{border:1px solid var(--line);border-radius:14px;background:white;box-shadow:var(--shadow);overflow:hidden}
+.mobile-week-day summary{list-style:none;cursor:pointer;padding:12px 13px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;background:#efe6dc}
+.mobile-week-day summary::-webkit-details-marker{display:none}
+.mobile-week-day .mobile-day-title{font-weight:900;color:var(--burgundy)}
+.mobile-week-day .mobile-day-meta{font-size:12px;color:var(--muted);font-weight:800;text-align:right}
+.mobile-week-day .mobile-day-counts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:900}
+.mobile-week-day .count-pill{border:1px solid var(--line);background:white;border-radius:999px;padding:3px 7px;color:var(--dark)}
+.mobile-week-day .count-pill.warn{border-color:var(--red);color:var(--red)}
+.mobile-week-body{display:grid;gap:9px;padding:10px}
+.mobile-role-block{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:9px;display:grid;gap:7px}
+.mobile-role-block h3{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;align-items:center}
+.mobile-role-block .role-time{font-size:11px;color:var(--muted);font-weight:800;text-transform:none;letter-spacing:0}
+.mobile-role-block.assistant-empty{display:none}
+.mobile-week-card{border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:10px;background:white;padding:9px;display:grid;gap:5px}
+.mobile-week-card.manager{border-left-color:var(--blue)}
+.mobile-week-card.assistant{border-left-color:var(--burgundy)}
+.mobile-week-card.open{border-left-color:var(--green);background:#f1f8f3}
+.mobile-week-card strong{font-size:15px}
+.mobile-week-card .time{font-size:13px;color:var(--muted);font-weight:900}
+.mobile-week-card .actions{display:flex;flex-wrap:wrap;gap:5px}
+.mobile-week-card .actions .button{min-height:30px;font-size:12px;padding:0 9px}
+.mobile-week-empty{font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:8px;background:white}
+@media(max-width:900px){
+  .week-role-board.compact-week{display:grid;grid-template-columns:1fr!important;gap:10px;overflow:visible;height:auto!important;min-height:0!important}
+  .week-role-board.compact-week.desktop-week-board{display:none!important}
+  .mobile-week-board{display:grid;gap:10px}
+}
+@media(min-width:901px){.desktop-week-board{display:grid!important}}
+
+</style>
+
+<style id="minimal-v24-style">
+/* v24 minimalistische interface */
+body.minimal-v24{--shadow:0 6px 18px rgba(42,33,31,.07)}
+body.minimal-v24 .logo span,body.minimal-v24 .hint,body.minimal-v24 #accessNote,body.minimal-v24 #weekBoardHelp{display:none!important}
+body.minimal-v24 aside{padding:14px;gap:12px}body.minimal-v24 .logo strong{font-size:21px}
+body.minimal-v24 .nav-button{min-height:42px;border-radius:12px;font-weight:700}
+body.minimal-v24 main{padding:16px}body.minimal-v24 .header{margin-bottom:10px}body.minimal-v24 h1{font-size:26px;margin-bottom:2px}body.minimal-v24 .subtitle{font-size:13px}
+body.minimal-v24 .stats{display:none}body.minimal-v24 .notice{margin-bottom:10px;padding:10px 12px;border-radius:12px}
+body.minimal-v24 #start .home-grid{display:none}.minimal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.minimal-card{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px;text-align:left;color:var(--text);min-height:105px}.minimal-card strong{font-size:19px;display:block;margin-bottom:6px}.minimal-card span{color:var(--muted);line-height:1.35;font-size:13px}.minimal-card:hover{transform:translateY(-1px)}
+body.minimal-v24 .dashboard{grid-template-columns:1.05fr .95fr;gap:12px;margin-bottom:12px}body.minimal-v24 .dash-title{font-size:25px}.manager-day-grid{gap:12px}
+body.minimal-v24 .filters{padding:10px;gap:8px;margin-bottom:10px}body.minimal-v24 .filters label{font-size:12px;min-width:130px}body.minimal-v24 .button{min-height:36px;border-radius:11px;padding:0 11px;font-size:13px}
+.v24-details{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}.v24-details>summary{list-style:none;cursor:pointer;padding:11px 13px;font-weight:800;color:var(--burgundy);display:flex;justify-content:space-between;align-items:center}.v24-details>summary::after{content:'+';font-weight:900;color:var(--muted)}.v24-details[open]>summary::after{content:'–'}.v24-details>.toolbar,.v24-details>.panel,.v24-details>.quick-wrap{box-shadow:none;border:0;margin:0;border-top:1px solid var(--line);border-radius:0}.quick-wrap{padding:12px}.quick-wrap .panel{box-shadow:none;border:0;padding:0!important;margin:0!important}.quick-wrap .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick-wrap .quick-grid+ .quick-grid{grid-template-columns:1fr auto!important}.v24-table-wrap{padding:0}.v24-table-wrap .panel{box-shadow:none;border:0;border-radius:0}
+body.minimal-v24 #seasonPanel{display:none}.week-switcher{margin-bottom:10px}.week-range-label{font-weight:900}
+body.minimal-v24 .week-role-board.compact-week{gap:8px}body.minimal-v24 .week-role-board.compact-week .week-day-row{border-radius:13px}body.minimal-v24 .week-role-board.compact-week .week-day-top{min-height:48px;padding:7px 8px}body.minimal-v24 .week-role-board.compact-week .role-lane{min-height:74px;padding:6px}body.minimal-v24 .week-role-board.compact-week .role-lane.bar-block{min-height:118px}body.minimal-v24 .week-role-board.compact-week .week-shift-card{padding:7px;border-radius:9px}body.minimal-v24 .week-role-board.compact-week .week-shift-card .topline strong{font-size:12px}body.minimal-v24 .week-role-board.compact-week .week-shift-card .topline span{font-size:11px!important}body.minimal-v24 .week-role-board.compact-week .mini-actions{display:none!important}.week-shift-card:hover .mini-actions{display:flex!important}.v24-action-hint{font-size:11px;color:var(--muted);margin-top:2px}.v24-open-label{font-weight:900;color:var(--green)}
+body.minimal-v24 .mobile-week-list .mobile-day-card{border-radius:14px}body.minimal-v24 .mobile-day-summary{padding:12px 13px}body.minimal-v24 .mobile-day-body{padding:10px 13px}
+body.minimal-v24 .cards{gap:10px}body.minimal-v24 .card{border-radius:14px;padding:14px}.screen-link-list{display:grid;gap:10px;margin-top:12px}.screen-link-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px}.screen-link-row span{color:var(--muted);font-size:13px}.screen-link-row strong{display:block;font-size:18px;color:var(--text)}
+@media(max-width:900px){body.minimal-v24 .app{display:block}body.minimal-v24 aside{position:sticky;top:0;z-index:15;border-bottom:1px solid rgba(255,255,255,.12)}body.minimal-v24 nav{grid-template-columns:repeat(5,1fr);gap:6px}body.minimal-v24 .nav-button{min-height:38px;padding:0 6px;text-align:center;font-size:12px}body.minimal-v24 main{padding:12px}.minimal-grid{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr!important}.quick-wrap .quick-grid{grid-template-columns:1fr!important}.v24-details>summary{padding:12px}.header{display:block}.week-switcher{display:grid;grid-template-columns:1fr 1fr;gap:7px}.week-range-label{grid-column:1/-1;text-align:center;order:-1}.screen-link-row{padding:12px}body.minimal-v24 h1{font-size:23px}}
+@media(min-width:901px){.v24-only-mobile{display:none!important}}
+</style>
+
+
+<style id="v25-rooster-cleanup">
+/* v25: rooster toont alleen wat medewerker nodig heeft: naam/open, tijd, blok en echte opmerkingen. Interne herkomstteksten blijven uit beeld. */
+.week-shift-card .filled-label,.mobile-week-card .filled-label{display:none!important}
+.week-shift-card .small,.mobile-week-card .small{color:var(--muted);font-weight:700}
+</style>
+
+<style id="v26-overview-style">
+/* v26: overzicht, mobiele ondernavigatie en focus op eigen diensten */
+.my-shift-day .week-day-top,
+.mobile-week-day.my-shift-day > summary,
+.cal-day.my-shift-day > strong,
+.agenda-day.my-shift-day .agenda-head{font-weight:1000!important;background:#fff5dd!important;color:var(--dark)!important;border-bottom:2px solid var(--amber)}
+.my-shift-day .week-day-top span:first-child::after,
+.mobile-week-day.my-shift-day .mobile-day-title::after{content:' · jij staat hier';font-size:11px;color:var(--amber);font-weight:1000}
+.week-shift-card.is-mine,.mobile-week-card.is-mine,.agenda-shift.is-mine,.shift-pill.is-mine{outline:2px solid var(--amber);outline-offset:1px;background:#fffaf0!important}
+.week-shift-card .mini-actions .button,.mobile-week-card .actions .button{min-width:28px;min-height:28px;padding:0 8px;font-weight:900}
+.week-shift-card .mini-actions .button.label-action,.mobile-week-card .actions .button.label-action{font-size:13px}
+body.minimal-v24 .v24-details.v24-quick > summary{font-size:15px;color:var(--dark)}
+body.minimal-v24 .v24-details.v24-quick > summary::before{content:'+';display:inline-grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--burgundy);color:white;margin-right:8px}
+body.minimal-v24 .v24-details.v24-quick > summary::after{content:''}
+#uren.v26-simple-hours .cards,#uren.v26-simple-hours .table-scroll{display:none!important}
+#uren.v26-simple-hours #hoursMobileList{display:grid!important;padding:0;margin-top:10px}
+#uren.v26-simple-hours .hours-person-card{box-shadow:var(--shadow)}
+.mobile-bottom-nav{display:none}
+@media(max-width:900px){
+  body.minimal-v24 aside{padding:10px 12px;position:sticky;top:0;z-index:16}
+  body.minimal-v24 aside nav{display:none!important}
+  body.minimal-v24 .userbox{grid-template-columns:1fr auto;align-items:center;padding:9px 10px}
+  body.minimal-v24 .userbox span:first-child,body.minimal-v24 .userbox .badge{display:none!important}
+  body.minimal-v24 #logoutButton{min-height:32px;width:auto;font-size:12px;padding:0 10px}
+  body.minimal-v24 main{padding-bottom:82px}
+  .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(42,33,31,.96);box-shadow:0 -10px 30px rgba(42,33,31,.18)}
+  .mobile-bottom-nav .nav-button{min-height:44px;border-radius:13px;text-align:center;padding:0 4px;font-size:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:white;font-weight:800}
+  .mobile-bottom-nav .nav-button.active{background:white;color:var(--dark)}
+  .mobile-week-day:not([open]){box-shadow:0 4px 12px rgba(42,33,31,.06)}
+  .mobile-week-day:not([open]) .mobile-day-counts{display:none}
+  .mobile-week-day.my-shift-day:not([open]) summary{background:#fff5dd!important}
+}
+</style>
+
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <div><h1>Inloggen</h1><p>Selecteer je naam en log in met je persoonlijke pincode.</p></div>
+    <label>Medewerker<select id="loginPerson"></select></label>
+    <label>Pincode<input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Vul pincode in"></label>
+    <button class="button primary" type="submit">Inloggen</button>
+    <div class="login-error" id="loginError"></div>
+    <p class="small">Managers: Sven, Gijs en Rob. Pincodes en personeelsgegevens zijn door managers aanpasbaar.</p>
+  </form>
+</div>
+<div class="app">
+<aside>
+  <div class="logo"><strong>Indoorski Bedrijfsapp</strong><span></span></div>
+  <div class="userbox"><span>Ingelogd als</span><strong id="currentUserName">-</strong><span id="currentUserRole" class="badge">-</span><button class="button" id="logoutButton" type="button">Uitloggen</button></div>
+  <nav>
+    <button class="nav-button active" data-screen="start" type="button">Welkom</button>
+    <button class="nav-button" data-screen="rooster" type="button">Rooster</button>
+    <button class="nav-button" data-screen="uren" type="button">Uren</button>
+    <button class="nav-button" data-screen="personeel" type="button">Personeel</button>
+    <button class="nav-button" data-screen="afspraken" type="button">Afspraken</button>
+    <button class="nav-button" data-screen="gastheer" type="button">Gastheer</button>
+    <button class="nav-button" data-screen="marketing" type="button">Marketing</button>
+    <button class="nav-button" data-screen="meldingen" type="button">Meldingen</button>
+  </nav>
+  <div class="hint"></div>
+</aside>
+<main>
+<header class="header"><div><h1 id="title">Welkom</h1><p class="subtitle" id="subtitle"></p></div><div class="stats"><div class="stat"><span>Diensten deze maand</span><strong id="shiftCount">0</strong></div><div class="stat"><span>Uren deze maand</span><strong id="totalHours">0 uur</strong></div></div></header>
+<div class="notice" id="accessNote"></div>
+<section class="screen active" id="start">
+  <div class="dashboard">
+    <div class="panel panel-pad next-shift">
+      <h2 class="dash-title" id="welcomeText">Welkom</h2>
+      <div class="notice" id="nextShiftBox">Je eerstvolgende dienst wordt geladen.</div>
+    </div>
+    <div class="panel">
+      <ul class="notification-list" id="startNotifications"></ul>
+    </div>
+  </div>
+  <div class="manager-day" id="managerDayPanel">
+    <div class="manager-day-grid">
+      <div class="panel panel-pad"><h2 style="margin:0 0 10px">Dagoverzicht voor managers</h2><ul class="today-list" id="managerTodayList"></ul></div>
+      <div class="panel panel-pad"><h2 style="margin:0 0 10px">Acties</h2><div class="row-actions"><button class="button primary" data-screen="rooster" type="button">Rooster beheren</button><button class="button green" data-screen="gastheer" type="button">Poetslijst openen</button><button class="button" data-screen="meldingen" type="button">Meldingen bekijken</button></div><p class="small" id="managerTodaySummary" style="margin-top:10px"></p></div>
+    </div>
+  </div>
+  <div class="home-grid minimal">
+    <button class="home-card" data-screen="rooster" type="button"><span><strong>Rooster</strong>Bekijk het weekrooster, wijzig diensten en vul open diensten in.</span></button>
+    <button class="home-card blue" data-screen="uren" type="button"><span><strong>Uren</strong>Bekijk maandtotalen per medewerker.</span></button>
+    <button class="home-card green" data-screen="gastheer" type="button"><span><strong>Gastheer</strong>Werk met de schoonmaaklijst en dagopmerkingen.</span></button>
+    <button class="home-card amber" data-screen="marketing" type="button"><span><strong>Marketing</strong>Plan content en acties per kanaal.</span></button>
+    <button class="home-card blue" data-screen="personeel" type="button"><span><strong>Personeel</strong>Beheer medewerkers, rollen, pincodes en beschikbaarheid.</span></button>
+    <button class="home-card green" data-screen="afspraken" type="button"><span><strong>Afspraken</strong>Raadpleeg personeels- en cursistenafspraken.</span></button>
+    <button class="home-card" data-screen="meldingen" type="button"><span><strong>Meldingen</strong>Bekijk roosterwijzigingen, ruilverzoeken en acties.</span></button>
+  </div>
+</section>
+<section class="screen" id="rooster">
+  <div class="filters">
+    <label>Maand<input type="month" id="monthFilter"></label>
+    <label>Datum<input type="date" id="dateFilter"></label>
+    <label>Medewerker<select id="rosterPersonFilter"><option>Alle medewerkers</option><option>Mijn rooster</option><option>Open diensten</option></select></label>
+    <label>Weergave<select id="viewMode"><option value="week" selected>Week</option><option value="month">Maand</option><option value="day">Dag</option><option value="table">Tabel</option></select></label>
+    <label><span>Overlap</span><select id="allowOverlap"><option value="ja">Toestaan</option><option value="nee">Blokkeren</option></select></label>
+  </div>
+  <div class="week-switcher no-print">
+    <button class="button" id="prevPeriod" type="button">← Vorige week</button>
+    <div class="week-range-label" id="weekRangeLabel">Week</div>
+    <button class="button" id="nextPeriod" type="button">Volgende week →</button>
+    <button class="button" id="todayButton" type="button">Vandaag</button>
+    
+  </div>
+  <div class="toolbar no-print">
+    <button class="button primary manager-only" id="loadDemoWeek" type="button">Voorbeeldweek laden</button>
+    <button class="button blue manager-only" id="copyWeek" type="button">Week kopiëren</button><button class="button manager-only" id="copyWeekStructure" type="button">Weekstructuur kopiëren</button><button class="button amber" id="exportMonth" type="button">Maand exporteren</button><button class="button" id="printPdf" type="button">PDF printen</button>
+  </div>
+  <div class="notice" id="warningBox"></div>
+  <div class="panel panel-pad season-panel no-print" id="seasonPanel">
+    <div class="season-grid">
+      <div>
+        
+        <div class="season-status" id="seasonStatus"></div>
+        <div class="season-actions manager-only-block">
+          <button class="button primary" id="generateWeekOpen" type="button">Open diensten genereren</button>
+          <button class="button blue" id="fillWeekTemplate" type="button">Basisweek maken</button>
+          <button class="button danger" id="removeGeneratedOpen" type="button">Gegenereerde diensten verwijderen</button>
+        </div>
+      </div>
+      <div>
+        
+        <ul class="coverage-list" id="coverageList"></ul>
+      </div>
+    </div>
+  </div>
+  <div class="panel panel-pad no-print" style="margin-bottom:13px">
+    
+    <div class="quick-grid">
+      <label>Datum<input type="date" id="quickDate"></label>
+      <label>Medewerker<select id="quickPerson"></select></label>
+      <label>Blok<select id="quickSlotRole"><option>Bar</option><option>Manager</option><option>Assistent</option></select></label>
+      <label>Shift<select id="quickShift"><option value="09:30-18:00">09:30 - 18:00</option><option value="14:00-22:00">14:00 - 22:00</option><option value="09:00-17:00">09:00 - 17:00</option><option value="15:00-23:00">15:00 - 23:00</option><option value="18:00-22:00">18:00 - 22:00</option><option value="09:30-14:00">09:30 - 14:00</option><option value="08:30-17:00">08:30 - 17:00</option><option value="11:00-19:00">11:00 - 19:00</option><option value="custom">Eigen tijd</option></select></label>
+      <label>Start<input type="time" id="quickStart" value="09:30"></label>
+      <label>Einde<input type="time" id="quickEnd" value="18:00"></label>
+      <button class="button primary" id="quickAddShift" type="button">Toevoegen</button>
+    </div>
+    <div class="quick-grid" style="margin-top:9px;grid-template-columns:1fr auto">
+      <label>Opmerking<input id="quickNote" placeholder="Bijv. avonddienst, terras, overdracht"></label>
+      <button class="button green" id="quickOpenShift" type="button">Open dienst plaatsen</button>
+    </div>
+  </div>
+  <div class="panel panel-pad edit-panel no-print" id="editPanel">
+    
+    <div class="edit-grid">
+      <label>Datum<input type="date" id="editDate"></label>
+      <label>Medewerker<select id="editPerson"></select></label>
+      <label>Blok<select id="editSlotRole"><option>Bar</option><option>Manager</option><option>Assistent</option></select></label>
+      <label>Start<input type="time" id="editStart"></label>
+      <label>Einde<input type="time" id="editEnd"></label>
+      <label>Opmerking<textarea id="editNote"></textarea></label>
+    </div>
+    <div class="toolbar" style="margin-top:10px"><button class="button primary" id="saveEdit" type="button">Opslaan</button><button class="button green" id="claimEdit" type="button">Open dienst pakken</button><button class="button amber" id="swapEdit" type="button">Ruil aanvragen</button><button class="button blue manager-only" id="makeOpenEdit" type="button">Openzetten</button><button class="button" id="duplicateEdit" type="button">Kopiëren</button><button class="button danger" id="deleteEdit" type="button">Verwijderen</button><button class="button" id="closeEdit" type="button">Sluiten</button></div>
+  </div>
+  <div class="week-board-note no-print" id="weekBoardHelp" style="display:none"><strong>Weekoverzicht:</strong> maandag t/m zondag staan naast elkaar. Klik op een dienst om deze te bewerken of gebruik de knoppen voor snel verwijderen en verplaatsen.</div>
+  <div class="calendar" id="calendarGrid"></div>
+  <div class="panel table-scroll"><table><thead><tr><th>Datum</th><th>Dag</th><th>Medewerker</th><th>Personeelsrol</th><th>Roosterblok</th><th>Start</th><th>Einde</th><th>Uren</th><th>Opmerking</th><th>Actie</th></tr></thead><tbody id="shiftRows"></tbody></table></div>
+</section>
+<section class="screen" id="uren"><div class="filters"><label>Maand<input type="month" id="hoursMonth"></label></div><div class="cards" id="hoursCards"></div><div class="panel table-scroll"><table><thead><tr><th>Medewerker</th><th>Rol</th><th>Diensten</th><th>Uren</th></tr></thead><tbody id="hoursRows"></tbody></table></div></section>
+<section class="screen" id="personeel">
+  <div class="panel panel-pad manager-only-block" id="addStaffPanel"><h2 style="margin:0 0 10px">Nieuwe medewerker</h2><div class="form-grid"><label>Naam<input id="newStaffName"></label><label>Rol<select id="newStaffRole"><option>Bar</option><option>Manager</option></select></label><label>Pincode<input id="newStaffPin" inputmode="numeric"></label><label>Telefoon<input id="newStaffPhone"></label><label>Contracturen<input id="newStaffContract" type="number" min="0"></label><label>Beschikbaarheid<input id="newStaffAvailable"></label><label>Notities<textarea id="newStaffNotes"></textarea></label><button class="button primary" id="addStaff" type="button">Toevoegen</button></div></div>
+  <div class="panel table-scroll" style="margin-top:13px"><table><thead><tr><th>Naam</th><th>Rol</th><th>Pincode</th><th>Telefoon</th><th>Contracturen</th><th>Beschikbaarheid</th><th>Notities</th><th>Actie</th></tr></thead><tbody id="staffRows"></tbody></table></div>
+</section>
+
+<section class="screen" id="afspraken">
+  <div class="helper-grid">
+    <article class="helper-card"><h2>Ziek melden</h2><p>Bel indien mogelijk minimaal 12 uur voor aanvang telefonisch met Rob of Sven. Meld dit niet via WhatsApp of mail.</p></article>
+    <article class="helper-card"><h2>Vakantie / niet kunnen</h2><p>Geef dit minimaal twee weken van tevoren per mail door aan Sven via sven@indoorski.nl.</p></article>
+    <article class="helper-card"><h2>Dienst ruilen</h2><p>Open je dienst in het rooster en klik op <strong>Ruil aanvragen</strong>. Managers krijgen dan een melding en kunnen de dienst openzetten.</p></article>
+  </div>
+  <div class="notice"><strong>Personeelsafspraken</strong><br>Deze afspraken zijn bedoeld voor alle medewerkers. Gebruik de hulpblokken hierboven voor ziek melden, vakantie en ruilverzoeken.</div>
+  <div class="panel panel-pad manager-only-block editable-text-toolbar" id="agreementTextToolbar">
+    <p class="editable-help">Managers kunnen onderstaande afspraken direct aanpassen. Klik in een tekstblok, wijzig de tekst en sla op.</p>
+    <div class="row-actions"><button class="button primary" id="saveAgreementText" type="button">Teksten opslaan</button><button class="button" id="resetAgreementText" type="button">Originele teksten herstellen</button></div>
+  </div>
+  <div class="agreement-grid editable-texts" id="agreementGrid">
+    <article class="agreement-card blue full">
+      <h2>Afspraken voor cursisten</h2>
+      <ul>
+        <li>Cursisten melden zich bij de balie om doorgestuurd te worden.</li>
+        <li>Er mag geen gebruik worden gemaakt van eigen consumpties.</li>
+        <li>Gekochte consumpties worden genuttigd in de skihut of op het balkon boven.</li>
+        <li>Skilessen kunnen tot 24 uur van tevoren vrij verplaatst worden. Binnen 24 uur wordt het een last-minute les.</li>
+        <li>Het dragen van een helm is verplicht.</li>
+        <li>Lespakketten zijn persoonsgebonden.</li>
+        <li>Skilessen zijn mogelijk vanaf 4 jaar.</li>
+        <li>Snowboardlessen zijn mogelijk vanaf 10 jaar.</li>
+      </ul>
+    </article>
+    <article class="agreement-card">
+      <h2>Algemeen</h2>
+      <ul>
+        <li>Probeer een kwartier voor aanvang van je les aanwezig te zijn, zodat je je planning kunt bekijken en even op adem kunt komen voor je aan je les begint.</li>
+        <li>Gebruik een horloge tijdens je lessen.</li>
+        <li>Geen kauwgom, snoep of telefoon in je les.</li>
+        <li>Als je als leraar je spullen weg wilt leggen, is daar in de lerarenruimte plaats voor.</li>
+        <li>Als je iets van achter de bar nodig hebt, kun je dat aan het barpersoneel vragen.</li>
+      </ul>
+    </article>
+    <article class="agreement-card">
+      <h2>Eten en drinken</h2>
+      <ul>
+        <li>Drinken en eten zoals bedoeld voor klanten kun je aan de bar bestellen. Hiervoor gelden speciale lerarenprijzen die je aan de bar kunt afrekenen.</li>
+        <li>Koffie, thee, cola en sinas uit de plastic flessen kun je ook aan de bar bestellen, maar hoef je niet af te rekenen. Deze kosten zijn voor de skibaan.</li>
+      </ul>
+    </article>
+    <article class="agreement-card">
+      <h2>Kleding en presentatie</h2>
+      <ul>
+        <li>We dragen dit jaar zwarte skibroeken. Iedereen krijgt zijn eigen broek in bruikleen. Deze hoort op de skibaan te blijven. Je bent zelf verantwoordelijk voor jouw broek.</li>
+        <li>Wil je een Indoorski-trui? Dan kun je deze bij Sven of Rob bestellen. Hier staat een uurtje werk tegenover.</li>
+        <li>Zorg ervoor dat je kleding schoon is als je aan het werk bent en dat je er zelf ook verzorgd uitziet.</li>
+      </ul>
+    </article>
+    <article class="agreement-card">
+      <h2>Rooster, ziek en vakantie</h2>
+      <ul>
+        <li>Deze winter werken we volgens een vast rooster. Zodra er lessen gepland worden op jouw dag en tijd kun je aan de slag.</li>
+        <li>Kun je een keer niet op jouw dag? Geef dit minimaal twee weken van tevoren via de mail door aan Sven: <span class="agreement-note">sven@indoorski.nl</span>.</li>
+        <li>Stem dit tijdig af met Sven. Kom je er niet uit, neem dan op tijd contact op, uiterlijk één week voor je werkdag.</li>
+        <li>Ben je ziek? Neem indien mogelijk minimaal 12 uur voor aanvang telefonisch contact op met Rob of Sven. Dus niet via mail, WhatsApp of postduif.</li>
+        <li>Volg bij ziekte de telefonische meldprocedure.</li>
+      </ul>
+    </article>
+    <article class="agreement-card full">
+      <h2>Lessen</h2>
+      <ul>
+        <li>Verandert het niveau van een klant tijdens jouw les? Geef dit op tijd door aan de bar, vóór het einde van de les. Dan kan het niveau in het systeem en eventueel in het lesrooster worden aangepast.</li>
+        <li>Een handig hulpmiddel hiervoor is de telefoon bij de baan.</li>
+        <li>Laat je werkplek schoon en opgeruimd achter, inclusief ski’s, pionnen, touwtjes, stokken en andere materialen.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+<section class="screen" id="gastheer">
+  <div class="filters"><label>Datum<input type="date" id="guestDate"></label></div>
+  <div class="dashboard">
+    <div class="panel">
+      <div class="panel-pad">
+        <div class="guest-meta">
+          <label>Naam<input id="cleanName" placeholder="Wie voert de lijst uit?"></label>
+          <label>Tijdstip<input id="cleanTime" placeholder="Bijv. 09:30 / middag / avond"></label>
+          <label>Ochtend naam<input id="cleanMorning" placeholder="Ochtend"></label>
+          <label>Middag naam<input id="cleanAfternoon" placeholder="Middag"></label>
+          <label>Avond naam<input id="cleanEvening" placeholder="Avond"></label>
+        </div>
+        <button class="button primary" id="saveGuestMeta" type="button">Naam/tijdstip opslaan</button>
+      </div>
+      <ul class="task-list clean-list" id="cleanList"></ul>
+      <div class="panel-pad manager-only-block"><label class="small">Nieuwe taak voor deze weekdag<input id="newCleanTask" style="width:100%;margin-top:5px;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:0 9px"></label><button class="button primary" id="addCleanTask" type="button" style="margin-top:8px">Taak toevoegen</button></div>
+    </div>
+    <div class="panel panel-pad"><label>Gastheer opmerking<textarea id="guestNote" placeholder="Dagelijkse opmerkingen"></textarea></label><button class="button primary" id="saveGuestNote" type="button">Opslaan</button><p class="small" id="guestSaved"></p></div>
+  </div>
+</section>
+<section class="screen" id="marketing"><div class="filters"><label>Maand<input type="month" id="marketingMonth"></label><label>Kanaal<select id="marketingChannel"><option>Alle kanalen</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>Nieuwsbrief</option><option>Website</option></select></label><button class="button primary" id="addPost" type="button">Content toevoegen</button></div><div class="panel table-scroll"><table><thead><tr><th>Datum</th><th>Kanaal</th><th>Titel</th><th>Status</th><th>Notitie</th><th>Actie</th></tr></thead><tbody id="postRows"></tbody></table></div></section>
+<section class="screen" id="meldingen"><div class="toolbar"><button class="button green" id="markAllRead" type="button">Alles als gelezen markeren</button><button class="button danger manager-only" id="clearNotifications" type="button">Meldingen wissen</button></div><div class="panel"><ul class="notification-list" id="notificationRows"></ul></div><div class="panel" style="margin-top:13px"><ul class="log-list" id="changeLog"></ul></div></section>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const managers=['Sven','Gijs','Rob'];
+const defaultStaff=[
+{name:'Sven',role:'Manager',pin:'1111',phone:'',contract:40,available:'',notes:''},
+{name:'Gijs',role:'Manager',pin:'2222',phone:'',contract:40,available:'',notes:''},
+{name:'Rob',role:'Manager',pin:'3333',phone:'',contract:40,available:'',notes:''},
+{name:'Lars',role:'Bar',pin:'4444',phone:'',contract:0,available:'',notes:''},
+{name:'Neeltje',role:'Bar',pin:'5555',phone:'',contract:0,available:'',notes:''},
+{name:'Nils',role:'Bar',pin:'6666',phone:'',contract:0,available:'',notes:''},
+{name:'Levi',role:'Bar',pin:'7777',phone:'',contract:0,available:'',notes:''},
+{name:'Floris',role:'Bar',pin:'8888',phone:'',contract:0,available:'',notes:''},
+{name:'Nina',role:'Bar',pin:'9999',phone:'',contract:0,available:'',notes:''}
+];
+const today=new Date();
+const days=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+const cleanDefaults={
+Maandag:['__SECTION__:Dag aanvang 09:30','Ski Planner / mail checken','Bar opruimen / poetsen, spoelbak vol laten lopen','Grote spiegels voor de banen schoonmaken met Glassex en papier','WC-papier toiletten controleren','Handzeep toiletten controleren','Handdoekje toiletten vervangen','WC-prullenbakken legen + nieuw zakje','Vaatwasser uitruimen mocht dat nodig zijn','WC schoonmaken','__SECTION__:Dagtaken','Melk, suiker, chips, koffiekoekjes, theezakjes en Mars/Snickers aanvullen','Lege drankflesjes sorteren en in de juiste krat zetten. Volle kratten naar achter','Schoenen rechtzetten. Ski- en snowboardschoenen en de vloer vegen in het schoenenhok','Witte pluisjes rondom de baan weghalen','Keuken schoonmaken, alles in de juiste lade en de vloer dweilen','Vaatwasser in- en/of uitruimen','Koelkast bar aanvullen en koelkast keuken aanvullen met drank','Stofzuigen rondom de banen, bij de entree en in de skihut','Ski’s en snowboards schoonmaken met een handveger','Bar bijhouden: schoonmaken en glazen spoelen','Ramen zemen mochten deze vies zijn','__SECTION__:Dag afsluiting','Koffieapparaat spoelen en schoonmaken','Bar schoonmaken, rooster boven- en onderkant en spoelbak','Tafels en stoelen rechtzetten en eventueel tafels schoonmaken','Vaatwasser aanzetten als deze vol zit','Vuilniszakken vernieuwen en wegbrengen','2 koppen heet water in het barputje','Beeldscherm en lampen uitzetten, ook de lampen in de wc controleren','Skibak schoonmaken en indien nodig legen','Melkkan van de cappuccino in de vaatwasser','Verwarming terug naar 18°C'],
+Dinsdag:null,Woensdag:null,Donderdag:null,Vrijdag:null,Zaterdag:null,Zondag:null};
+['Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'].forEach(d=>cleanDefaults[d]=cleanDefaults.Maandag.slice());
+const defaultPosts=[];
+function $(s){return document.querySelector(s)}function $$(s){return [...document.querySelectorAll(s)]}
+function iso(d){const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)}
+function mkey(d){return iso(d).slice(0,7)}function thisMonth(){return mkey(today)}function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function staff(){return load('ba6-staff',defaultStaff).map(p=>({...p,role:managers.includes(p.name)?'Manager':(p.role||'Bar')}))}
+function shifts(){return load('ba6-shifts',defaultDemoWeekRoster())}
+function logs(){return load('ba6-logs',[])}function notes(){return load('ba6-notifications',[])}function posts(){return load('ba6-posts',defaultPosts)}function cleanTemplates(){return load('ba6-clean-templates',cleanDefaults)}
+let currentUser=null;let selectedShiftIndex=null;
+function isManager(){return currentUser&&currentUser.role==='Manager'}function roleOf(name){return (staff().find(p=>p.name===name)||{}).role||'Bar'}function showToast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),1800)}
+function addLog(action){const l=logs();l.unshift({time:new Date().toLocaleString('nl-NL'),user:currentUser?currentUser.name:'Systeem',action});save('ba6-logs',l.slice(0,120));renderLog()}
+function notifyManagers(message){const n=notes();n.unshift({id:Date.now()+Math.random(),time:new Date().toLocaleString('nl-NL'),audience:'Manager',from:currentUser?currentUser.name:'Systeem',message,readBy:[]});save('ba6-notifications',n.slice(0,120));}
+function notifyUser(name,message){const n=notes();n.unshift({id:Date.now()+Math.random(),time:new Date().toLocaleString('nl-NL'),audience:name,from:currentUser?currentUser.name:'Systeem',message,readBy:[]});save('ba6-notifications',n.slice(0,120));}
+function relevantNotifications(){if(!currentUser)return[];return notes().filter(n=>n.audience==='Iedereen'||n.audience===currentUser.name||(n.audience==='Manager'&&isManager()))}
+function unreadCount(){return relevantNotifications().filter(n=>!(n.readBy||[]).includes(currentUser.name)).length}
+function minutes(t){const [h,m]=t.split(':').map(Number);return h*60+m}function hours(s,e){let a=minutes(s),b=minutes(e);if(b<=a)b+=1440;return Math.round((b-a)/60*100)/100}function fmt(h){return h.toLocaleString('nl-NL',{maximumFractionDigits:2})+' uur'}function dayName(date){return days[new Date(date+'T12:00').getDay()]}
+const southHolidayPeriods=[
+  ['2026-02-14','2026-02-22','Voorjaarsvakantie Zuid'],['2026-04-25','2026-05-03','Meivakantie'],['2026-07-11','2026-08-23','Zomervakantie Zuid'],['2026-10-17','2026-10-25','Herfstvakantie Zuid'],['2026-12-19','2027-01-03','Kerstvakantie'],
+  ['2027-02-13','2027-02-21','Voorjaarsvakantie Zuid'],['2027-04-24','2027-05-02','Meivakantie'],['2027-07-24','2027-09-05','Zomervakantie Zuid'],['2027-10-23','2027-10-31','Herfstvakantie Zuid'],['2027-12-25','2028-01-09','Kerstvakantie']
+];
+function isBetween(date,start,end){return date>=start&&date<=end}
+function holidayFor(date){return southHolidayPeriods.find(p=>isBetween(date,p[0],p[1]))||null}
+function autumnStart(year){const h=southHolidayPeriods.find(p=>p[0].startsWith(String(year))&&p[2].includes('Herfst'));return h?h[0]:`${year}-10-17`}
+function openingFor(date){const d=dayName(date);const h=holidayFor(date);if(h)return {label:h[2],start:'09:00',end:'23:00',closed:false,slots:[['09:00','17:00'],['15:00','23:00']]};const y=Number(date.slice(0,4));const mmdd=date.slice(5);let label='',map={};if(mmdd>='03-01'&&mmdd<'09-01'){label='Vanaf maart';map={Maandag:['18:00','22:00'],Dinsdag:['14:00','22:00'],Woensdag:['10:00','18:00'],Donderdag:null,Vrijdag:['14:00','22:00'],Zaterdag:['10:00','14:00'],Zondag:['10:00','14:00']}}else if(date<autumnStart(y)){label='Blok 1 · september tot herfstvakantie';map={Maandag:['14:00','22:00'],Dinsdag:['10:00','22:00'],Woensdag:['14:00','22:00'],Donderdag:null,Vrijdag:['10:00','22:00'],Zaterdag:['10:00','18:00'],Zondag:['10:00','18:00']}}else if(mmdd<'11-15'){label='Vanaf herfstvakantie';map={Maandag:['14:00','22:00'],Dinsdag:['10:00','22:00'],Woensdag:['10:00','22:00'],Donderdag:['14:00','22:00'],Vrijdag:['10:00','22:00'],Zaterdag:['10:00','18:00'],Zondag:['10:00','18:00']}}else{label='Vanaf half november';map={Maandag:['10:00','22:00'],Dinsdag:['10:00','22:00'],Woensdag:['10:00','22:00'],Donderdag:['10:00','22:00'],Vrijdag:['10:00','22:00'],Zaterdag:['09:00','19:00'],Zondag:['09:00','19:00']}}const open=map[d];if(!open)return {label,start:null,end:null,closed:true,slots:[]};let slots=[];const key=open.join('-');if(key==='10:00-22:00')slots=[['09:30','18:00'],['14:00','22:00']];else if(key==='14:00-22:00')slots=[['14:00','22:00']];else if(key==='18:00-22:00')slots=[['18:00','22:00']];else if(key==='10:00-18:00')slots=[['09:30','18:00']];else if(key==='09:00-19:00')slots=[['08:30','17:00'],['11:00','19:00']];else if(key==='10:00-14:00')slots=[['09:30','14:00']];else slots=[open];return {label,start:open[0],end:open[1],closed:false,slots}
+}
+function weekDates(baseDate=selectedDate()){const base=new Date(baseDate+'T12:00');const monday=new Date(base);monday.setDate(base.getDate()-((base.getDay()+6)%7));return Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return iso(d)})}
+function updateSeasonPanel(){const date=selectedDate();const info=openingFor(date);const week=weekDates(date);const data=shifts();const status=$('#seasonStatus');if(status){status.innerHTML=`<span class="opening-chip">${info.label}</span><strong>${dayName(date)} ${date}</strong>${info.closed?'Gesloten':`Open ${info.start}-${info.end}`}<br><span class="small">Schoolvakanties regio Zuid krijgen automatisch openingstijd 09:00-23:00. Gebruik de knop om open diensten volgens deze tijden te genereren.</span>`}const ul=$('#coverageList');if(ul){ul.innerHTML=week.map(d=>{const o=openingFor(d);const items=data.filter(s=>s.date===d);if(o.closed){return `<li class="closed"><strong>${dayName(d)} ${d}</strong><br>Gesloten${items.length?` · let op: ${items.length} dienst(en) ingepland`:''}</li>`}const filled=items.filter(s=>!s.open).length;const open=items.filter(s=>s.open).length;const cls=filled?'ok':'bad';return `<li class="${cls}"><strong>${dayName(d)} ${d}</strong><br>Open ${o.start}-${o.end} · ${filled} ingevuld · ${open} open · ${data.filter(s=>s.date===d&&!s.open&&slotRoleOf(s)==='Bar').length?'bar gevuld':'bar mist'}</li>`}).join('')}
+}
+function assistantTemplatesForDate(date){
+  const d=dayName(date);
+  if(d==='Woensdag' || d==='Vrijdag') return [{start:'14:00',end:'17:00',slotRole:'Assistent'}];
+  if(d==='Zaterdag' || d==='Zondag') return [{start:'10:00',end:'18:00',slotRole:'Assistent'}];
+  return [];
+}
+function desiredOpenShiftTemplates(date){
+  const o=openingFor(date);
+  if(o.closed)return[];
+  const out=[];
+  out.push({start:o.start,end:o.end,slotRole:'Manager'});
+  o.slots.forEach(([start,end])=>out.push({start,end,slotRole:'Bar'}));
+  assistantTemplatesForDate(date).forEach(t=>out.push(t));
+  return out;
+}
+function demoWeekDates(baseDate=iso(today)){const base=new Date(baseDate+'T12:00');const monday=new Date(base);monday.setDate(base.getDate()-((base.getDay()+6)%7));return Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return iso(d)})}
+function barNames(){return staff().filter(p=>p.role!=='Manager').map(p=>p.name).length?staff().filter(p=>p.role!=='Manager').map(p=>p.name):['Lars','Neeltje','Nils','Levi','Floris','Nina']}
+function defaultDemoWeekRoster(baseDate=iso(today)){
+  const names=barNames();
+  let n=0;
+  const out=[];
+  demoWeekDates(baseDate).forEach(date=>{
+    const o=openingFor(date);
+    if(o.closed)return;
+    o.slots.forEach(([start,end])=>{
+      out.push({date,person:names[n++%names.length],open:false,slotRole:'Bar',start,end,note:'Voorbeeld barplanning op basis van openingstijden'});
+    });
+    out.push({date,person:'',open:true,slotRole:'Manager',start:o.start,end:o.end,note:'Manager handmatig invullen'});
+    assistantTemplatesForDate(date).forEach(t=>{
+      out.push({date,person:'',open:true,slotRole:'Assistent',start:t.start,end:t.end,note:'Assistent handmatig invullen'});
+    });
+  });
+  return out;
+}
+function loadDemoWeekRoster(){if(!isManager())return;const week=weekDates(selectedDate());const existing=shifts().filter(s=>!week.includes(s.date));const demo=defaultDemoWeekRoster(selectedDate());saveShifts([...existing,...demo],`Voorbeeldweek geladen vanaf ${week[0]}: Bar gevuld, Manager en Assistent open`,false);showToast('Voorbeeldweek geladen')}
+function renderWeekRangeLabel(){const el=$('#weekRangeLabel');if(!el)return;const w=weekDates(selectedDate());el.textContent=`${w[0]} t/m ${w[6]}`}
+function generatedExists(all,date,start,end,slotRole){return all.some(s=>s.date===date&&s.start===start&&s.end===end&&slotRoleOf(s)===slotRole&&(s.note||'').includes('Automatisch gegenereerd'))}
+function generateWeekOpenShifts(){if(!isManager())return;let all=shifts();let count=0;weekDates().forEach(date=>{desiredOpenShiftTemplates(date).forEach(t=>{if(!generatedExists(all,date,t.start,t.end,t.slotRole)){all.push({date,person:'',open:true,slotRole:t.slotRole,start:t.start,end:t.end,note:'Automatisch gegenereerd op basis van openingstijden en rolblok'});count++}})});saveShifts(all,`${count} open rolblok-diensten gegenereerd voor week vanaf ${weekDates()[0]}`,false);showToast(count?`${count} open diensten gemaakt`:'Geen nieuwe open diensten nodig')}
+function fillWeekTemplateWithSven(){if(!isManager())return;let all=shifts();let count=0;weekDates().forEach(date=>{desiredOpenShiftTemplates(date).forEach(t=>{if(!generatedExists(all,date,t.start,t.end,t.slotRole)&&!all.some(s=>s.date===date&&s.start===t.start&&s.end===t.end&&slotRoleOf(s)===t.slotRole)){all.push({date,person:t.slotRole==='Manager'?'Sven':'',open:t.slotRole!=='Manager',slotRole:t.slotRole,start:t.start,end:t.end,note:t.slotRole==='Manager'?'Basisbezetting manager':'Automatisch gegenereerd op basis van openingstijden en rolblok'});count++}})});saveShifts(all,`Basisweek met rolblokken gegenereerd vanaf ${weekDates()[0]} met ${count} dienst(en)`,false);showToast('Basisweek met rolblokken gemaakt')}
+function removeGeneratedOpenShifts(){if(!isManager())return;const before=shifts();const after=before.filter(s=>!(s.open&&(s.note||'').includes('Automatisch gegenereerd')));saveShifts(after,`${before.length-after.length} automatisch gegenereerde open diensten verwijderd`,false);showToast('Gegenereerde open diensten verwijderd')}
+function selectedMonth(){return $('#monthFilter').value||thisMonth()}function selectedDate(){return $('#dateFilter').value||iso(today)}
+function monthShifts(m=selectedMonth()){return shifts().filter(s=>s.date&&s.date.slice(0,7)===m)}
+function visibleShifts(){
+  let data=shifts().map((s,i)=>({...s,_index:i}));
+  const p=$('#rosterPersonFilter').value;
+  if(p==='Mijn rooster')data=data.filter(s=>s.person===currentUser.name);
+  else if(p==='Open diensten')data=data.filter(s=>s.open);
+  else if(p&&p!=='Alle medewerkers')data=data.filter(s=>s.person===p);
+  const mode=$('#viewMode').value;
+  if(mode==='month')data=data.filter(s=>s.date&&s.date.slice(0,7)===selectedMonth());
+  if(mode==='day')data=data.filter(s=>s.date===selectedDate());
+  if(mode==='week'||mode==='table'){
+    const w=weekDates(selectedDate());
+    data=data.filter(s=>w.includes(s.date));
+  }
+  return data.sort((a,b)=>(a.date+a.start+slotRoleOf(a)).localeCompare(b.date+b.start+slotRoleOf(b)));
+}
+function refreshOptions(){const all=staff();const staffOpts=all.map(p=>`<option>${p.name}</option>`).join('');$('#loginPerson').innerHTML=staffOpts;$('#quickPerson').innerHTML='<option value="__open__">Open dienst</option>'+staffOpts;$('#editPerson').innerHTML='<option value="__open__">Open dienst</option>'+staffOpts;$('#rosterPersonFilter').innerHTML='<option>Alle medewerkers</option><option>Mijn rooster</option><option>Open diensten</option>'+staffOpts}
+function renderAccess(){if(!currentUser)return;$('#currentUserName').textContent=currentUser.name;$('#currentUserRole').textContent=currentUser.role;$('#currentUserRole').className='badge '+(isManager()?'manager':'');$$('.manager-only').forEach(x=>{x.disabled=!isManager(); if(x.id==='makeOpenEdit')x.style.display=isManager()?'inline-flex':'none'});$$('.manager-only-block').forEach(x=>x.style.display=isManager()?'block':'none');renderAgreementEditing()}
+function renderDashboard(){const data=monthShifts();$('#shiftCount').textContent=data.length;$('#totalHours').textContent=fmt(data.reduce((a,s)=>a+hours(s.start,s.end),0));if(currentUser){$('#welcomeText').textContent='Welkom, '+currentUser.name;const future=shifts().filter(s=>s.person===currentUser.name&&s.date>=iso(today)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))[0];$('#nextShiftBox').innerHTML=future?`<strong>Je eerstvolgende dienst</strong><br>${future.date} · ${dayName(future.date)} · ${future.start}-${future.end}<br>${future.note||''}`:'<strong>Geen aankomende dienst gevonden.</strong><br>Bekijk je rooster of vraag een open dienst aan.'}renderStartNotifications();renderManagerToday()}
+function renderStartNotifications(){const list=relevantNotifications().slice(0,5);$('#startNotifications').innerHTML=list.length?list.map(n=>`<li class="${(n.readBy||[]).includes(currentUser.name)?'':'unread'}"><strong>${n.time}</strong><br>${n.message}<br><span class="small">Van: ${n.from}</span></li>`).join(''):'<li>Geen meldingen.</li>'}
+function notificationIsRead(n){return (n.readBy||[]).includes(currentUser.name)}
+function markNotificationRead(id){const all=notes().map(n=>n.id==id?{...n,readBy:[...(new Set([...(n.readBy||[]),currentUser.name]))]}:n);save('ba6-notifications',all);renderAll()}
+function swapRequests(){return load('ba6-swap-requests',[])}
+function saveSwapRequests(v){save('ba6-swap-requests',v)}
+function renderManagerToday(){const panel=$('#managerDayPanel');if(!panel||!currentUser)return;panel.classList.toggle('show',isManager());if(!isManager())return;const date=iso(today);const todays=shifts().filter(s=>s.date===date).sort((a,b)=>a.start.localeCompare(b.start));const unread=unreadCount();const openToday=todays.filter(s=>s.open).length;const cleaning=load('ba6-clean-'+date,{});const done=Object.values(cleaning).filter(Boolean).length;const reqs=swapRequests().filter(r=>r.status==='open');let items=[];const openInfo=openingFor(date);items.push(`<li><strong>Opening vandaag</strong><br>${openInfo.closed?'Gesloten':openInfo.start+'-'+openInfo.end} · ${openInfo.label}</li>`);items.push(todays.length?`<li><strong>Rooster vandaag</strong><br>${todays.map(s=>`${s.start}-${s.end} · ${s.open?'Open dienst':s.person}`).join('<br>')}</li>`:'<li><strong>Rooster vandaag</strong><br>Er staat vandaag niemand ingepland.</li>');if(openToday)items.push(`<li><strong>Open diensten vandaag</strong><br>${openToday} dienst(en) moeten nog ingevuld worden.</li>`);if(reqs.length)items.push(`<li><strong>Ruilverzoeken</strong><br>${reqs.length} open verzoek(en) wachten op manageractie.</li>`);if(unread)items.push(`<li><strong>Meldingen</strong><br>${unread} ongelezen melding(en).</li>`);items.push(`<li><strong>Poetslijst openen</strong><br>${done} taak/taken afgevinkt.</li>`);$('#managerTodayList').innerHTML=items.join('');$('#managerTodaySummary').textContent=`Vandaag: ${todays.length} dienst(en), ${openToday} open, ${reqs.length} ruilverzoek(en), ${unread} ongelezen melding(en).`}
+function slotRoleOf(s){return s.slotRole||(s.open?'Bar':(roleOf(s.person)==='Manager'?'Manager':'Bar'))}
+function slotRoleClass(role){return role==='Manager'?'manager':(role==='Assistent'?'assistant':'bar')}
+function roleClassForShift(s){return s.open?'open':slotRoleClass(slotRoleOf(s))}
+function serviceRoles(){return ['Bar','Assistent','Manager']}
+
+function publicShiftNote(s){
+  const raw=String((s&&s.note)||'').trim();
+  if(!raw)return '';
+  const hidden=[
+    /automatisch gegenereerd/i,
+    /ingevuld door/i,
+    /open dienst ingevuld/i,
+    /opengezet door manager/i,
+    /opengezet na ruilverzoek/i,
+    /basisbezetting manager/i,
+    /manager handmatig invullen/i,
+    /assistent handmatig invullen/i,
+    /voorbeeld barplanning/i
+  ];
+  return raw.split('·').map(x=>x.trim()).filter(Boolean).filter(part=>!hidden.some(rx=>rx.test(part))).join(' · ');
+}
+function canRemoveShift(s){return isManager() || (!s.open && s.person===currentUser.name)}
+
+function findOverlaps(data){let out=[];const grouped={};data.filter(s=>!s.open).forEach(s=>(grouped[s.date]||(grouped[s.date]=[])).push(s));Object.entries(grouped).forEach(([date,arr])=>arr.forEach((a,i)=>arr.slice(i+1).forEach(b=>{let as=minutes(a.start),ae=minutes(a.end),bs=minutes(b.start),be=minutes(b.end);if(ae<=as)ae+=1440;if(be<=bs)be+=1440;if(as<be&&bs<ae)out.push(`${date}: ${a.person} overlapt met ${b.person}`)})));return out}
+function renderWarnings(){const data=monthShifts();const [y,mo]=selectedMonth().split('-').map(Number);const last=new Date(y,mo,0).getDate();let missingBar=[],closedWithShifts=[];for(let d=1;d<=last;d++){const date=`${selectedMonth()}-${String(d).padStart(2,'0')}`;const o=openingFor(date);const dayData=data.filter(s=>s.date===date);if(o.closed&&dayData.length)closedWithShifts.push(date);if(!o.closed&&!dayData.some(s=>!s.open&&slotRoleOf(s)==='Bar'))missingBar.push(date)}const open=data.filter(s=>s.open).length;const overlaps=findOverlaps(data);let html='';if(missingBar.length)html+=`<strong>Let op:</strong> op ${missingBar.length} openingsdag(en) is de bar nog niet gevuld. `;if(closedWithShifts.length)html+=`<strong>${closedWithShifts.length} gesloten dag(en)</strong> hebben toch diensten. `;if(open)html+=`<strong>${open} open dienst(en)</strong> beschikbaar. `;if($('#allowOverlap').value==='nee'&&overlaps.length)html+=`<strong>Overlap geblokkeerd:</strong> ${overlaps.length} overlap(s).`;else if(overlaps.length)html+=`${overlaps.length} overlap(s) toegestaan.`;$('#warningBox').innerHTML=html||'Geen waarschuwingen voor de barbezetting.'}
+function saveShifts(all,msg,notify=true){if($('#allowOverlap').value==='nee'&&findOverlaps(all).length){showToast('Deze wijziging veroorzaakt overlap. Pas de tijden aan of sta overlap toe.');return false}save('ba6-shifts',all);if(msg)addLog(msg);if(notify&&!isManager())notifyManagers(msg);renderAll();return true}
+function moveShiftTo(i,date,slotRole){if(!isManager())return;const all=shifts();const s=all[i];if(!s)return;all[i]={...s,date,slotRole};saveShifts(all,`Dienst verplaatst naar ${dayName(date)} ${date} · blok ${slotRole}`,false);showToast('Dienst verplaatst')}
+function moveShiftDay(i,delta){if(!isManager())return;const all=shifts();const s=all[i];if(!s)return;const d=new Date(s.date+'T12:00');d.setDate(d.getDate()+delta);all[i]={...s,date:iso(d)};saveShifts(all,`Dienst verschoven naar ${iso(d)}`,false);showToast('Dienst verschoven')}
+function quickDeleteShift(i){if(!isManager())return;const all=shifts();const s=all[i];if(!s)return;if(!confirm(`Dienst verwijderen?\n${s.date} ${s.start}-${s.end} ${s.open?'open':s.person}`))return;const rem=all.splice(i,1)[0];saveShifts(all,`Dienst snel verwijderd: ${rem.open?'open':rem.person} op ${rem.date}`,false);showToast('Dienst verwijderd')}
+function copyShiftToNextDay(i){if(!isManager())return;const s=shifts()[i];if(!s)return;const d=new Date(s.date+'T12:00');d.setDate(d.getDate()+1);const all=shifts();all.push({...s,date:iso(d),note:(s.note? s.note+' · ':'')+'kopie naar volgende dag'});saveShifts(all,`Dienst gekopieerd naar ${iso(d)}`,false);showToast('Dienst gekopieerd')}
+function suggestedShiftForBlock(date,role){const o=openingFor(date);if(o.closed)return {start:'09:30',end:'18:00'};if(role==='Bar'||role==='Manager')return {start:o.start,end:o.end};const assistants=assistantTemplatesForDate(date);if(role==='Assistent'&&assistants.length)return {start:assistants[0].start,end:assistants[0].end};return {start:o.start,end:o.end}}
+function addOpenBlockShift(date,role){if(!isManager())return;const t=suggestedShiftForBlock(date,role);const all=shifts();all.push({date,person:'',open:true,slotRole:role,start:t.start,end:t.end,note:role==='Bar'?'Open bardienst op basis van openingstijd':'Handmatig in te vullen '+role.toLowerCase()+'blok'});saveShifts(all,`Open ${role}-dienst toegevoegd voor ${date}`,false);showToast('Open dienst toegevoegd')}
+function renderWeekBoard(grid,dates,vis){
+  const isMobile=window.matchMedia('(max-width: 900px)').matches;
+  grid.className=isMobile?'mobile-week-board':'week-role-board compact-week desktop-week-board';
+  const baseRoles=serviceRoles();
+  function roleItems(date,role){return vis.filter(s=>s.date===date&&slotRoleOf(s)===role).sort((a,b)=>a.start.localeCompare(b.start))}
+  function roleHelper(date,role){
+    const o=openingFor(date);
+    if(role==='Bar')return o.closed?'Dicht':`${o.start}-${o.end}`;
+    if(role==='Assistent')return assistantTemplatesForDate(date).length?assistantTemplatesForDate(date).map(t=>t.start+'-'+t.end).join(', '):'Niet nodig';
+    return 'Handmatig';
+  }
+  function cardHtml(s,mobile=false){
+    const personLabel=s.open?'Open dienst':s.person;
+    const note=publicShiftNote(s);
+    const subText=note || slotRoleOf(s);
+    const actions=`<div class="${mobile?'actions':'mini-actions'}"><button class="button label-action" data-edit="${s._index}">✎</button>${s.open?`<button class="button green label-action" data-assign="${s._index}">${isManager()?'Invullen':'Pak'}</button>`:''}${isManager()?`<button class="button" data-prevday="${s._index}">←</button><button class="button" data-nextday="${s._index}">→</button>`:''}${canRemoveShift(s)?`<button class="button danger" data-quickdelete="${s._index}">×</button>`:''}</div>`;
+    if(mobile){
+      return `<div class="mobile-week-card ${roleClassForShift(s)}" data-card="${s._index}"><strong>${personLabel}</strong><span class="time">${s.start}-${s.end}</span><div class="small">${subText}</div>${actions}</div>`;
+    }
+    return `<div class="topline"><strong class="mobile-person">${personLabel}</strong><span class="mobile-time">${s.start}-${s.end}</span></div><div class="small">${subText}</div>${actions}`;
+  }
+
+  if(isMobile){
+    dates.forEach((date,idx)=>{
+      const o=openingFor(date);
+      const roles=baseRoles.filter(role=>role!=='Assistent' || assistantTemplatesForDate(date).length);
+      const allDay=roles.flatMap(role=>roleItems(date,role));
+      const barItems=roleItems(date,'Bar');
+      const openCount=allDay.filter(s=>s.open).length;
+      const barFilled=barItems.some(s=>!s.open);
+      const details=document.createElement('details');
+      details.className='mobile-week-day';
+      if(idx===0 || date===selectedDate()) details.open=true;
+      details.innerHTML=`<summary><span class="mobile-day-title">${dayName(date)}</span><span class="mobile-day-meta">${date}<br>${o.closed?'Gesloten':o.start+'-'+o.end}</span><span class="mobile-day-counts"><span class="count-pill ${(!o.closed&&!barFilled)?'warn':''}">Bar ${barFilled?'gevuld':'open'}</span><span class="count-pill">${allDay.length} dienst(en)</span>${openCount?`<span class="count-pill warn">${openCount} open</span>`:''}</span></summary><div class="mobile-week-body"></div>`;
+      const body=details.querySelector('.mobile-week-body');
+      roles.forEach(role=>{
+        const items=roleItems(date,role);
+        const block=document.createElement('section');
+        block.className=`mobile-role-block ${slotRoleClass(role)}-block ${role==='Assistent'&&!items.length?'assistant-empty':''}`;
+        block.innerHTML=`<h3><span>${role}</span><span class="role-time">${roleHelper(date,role)}</span></h3>`;
+        if(!items.length) block.innerHTML+=`<div class="mobile-week-empty">Leeg</div>`;
+        items.forEach(s=>block.innerHTML+=cardHtml(s,true));
+        if(isManager())block.innerHTML+=`<button class="quick-block-add" type="button" data-addblock="${date}|${role}">+ dienst</button>`;
+        body.appendChild(block);
+      });
+      grid.appendChild(details);
+    });
+  }else{
+    dates.forEach(date=>{
+      const o=openingFor(date);
+      const row=document.createElement('div');
+      row.className='week-day-row';
+      const barLabel=o.closed?'Gesloten':`${o.start}-${o.end}`;
+      row.innerHTML=`<div class="week-day-top"><span>${dayName(date)}</span><span class="opening">${date}</span><span class="bar-hours">Bar: ${barLabel}</span></div><div class="role-lanes"></div>`;
+      const lanes=row.querySelector('.role-lanes');
+      const roles=baseRoles.filter(role=>role!=='Assistent' || assistantTemplatesForDate(date).length);
+      roles.forEach(role=>{
+        const lane=document.createElement('div');
+        lane.className=`role-lane ${slotRoleClass(role)}-block`;
+        lane.dataset.date=date;
+        lane.dataset.role=role;
+        const items=roleItems(date,role);
+        lane.innerHTML=`<div class="role-lane-title"><span>${role}</span><span class="count">${items.length}</span></div><div class="block-helper">${roleHelper(date,role)}</div>`;
+        if(!items.length)lane.innerHTML+=`<div class="week-empty">Leeg</div>`;
+        if(isManager())lane.innerHTML+=`<button class="quick-block-add" type="button" data-addblock="${date}|${role}">+ dienst</button>`;
+        items.forEach(s=>{
+          const c=document.createElement('div');
+          c.className='week-shift-card '+roleClassForShift(s);
+          c.draggable=isManager();
+          c.dataset.index=s._index;
+          c.innerHTML=cardHtml(s,false);
+          c.addEventListener('dragstart',ev=>ev.dataTransfer.setData('text/plain',String(s._index)));
+          c.addEventListener('click',ev=>{if(ev.target.closest('button'))return;if(s.open)quickAssignOpenShift(s._index);else openShiftEditor(s._index)});
+          lane.appendChild(c);
+        });
+        lane.addEventListener('dragover',ev=>{if(!isManager())return;ev.preventDefault();lane.classList.add('drag-over')});
+        lane.addEventListener('dragleave',()=>lane.classList.remove('drag-over'));
+        lane.addEventListener('drop',ev=>{if(!isManager())return;ev.preventDefault();lane.classList.remove('drag-over');const i=Number(ev.dataTransfer.getData('text/plain'));moveShiftTo(i,lane.dataset.date,lane.dataset.role)});
+        lanes.appendChild(lane);
+      });
+      grid.appendChild(row);
+    });
+  }
+  $$('[data-addblock]').forEach(b=>b.onclick=()=>{const [date,role]=b.dataset.addblock.split('|');addOpenBlockShift(date,role)});
+  $$('[data-card]').forEach(c=>c.onclick=(ev)=>{if(ev.target.closest('button'))return;const i=Number(c.dataset.card);const s=shifts()[i];if(!s)return;if(s.open)quickAssignOpenShift(i);else openShiftEditor(i)});
+}
+function renderCalendar(){const grid=$('#calendarGrid');grid.innerHTML='';const mode=$('#viewMode').value;const help=$('#weekBoardHelp');if(help)help.style.display=mode==='week'?'block':'none';let dates=[];if(mode==='day'){dates=[selectedDate()]}else if(mode==='week'){dates=weekDates(selectedDate())}else{const [y,m]=selectedMonth().split('-').map(Number);const first=new Date(y,m-1,1);const start=new Date(first);start.setDate(first.getDate()-((first.getDay()+6)%7));for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);dates.push(iso(d))}}
+const vis=visibleShifts();if(mode==='week'){renderWeekBoard(grid,dates,vis)}else if(mode==='day'){grid.className='calendar agenda-view';dates.forEach(date=>{const box=document.createElement('div');box.className='agenda-day';const dayItems=vis.filter(s=>s.date===date).sort((a,b)=>a.start.localeCompare(b.start));box.innerHTML=`<div class="agenda-head"><span>${dayName(date)} ${date}</span><span>${dayItems.length||'geen'} dienst(en)</span></div><div class="agenda-body"></div>`;const body=box.querySelector('.agenda-body');if(!dayItems.length){body.innerHTML='<div class="small">Niemand ingepland. Manager kan hier direct een dienst toevoegen via het snelle formulier.</div>'}dayItems.forEach(s=>{const card=document.createElement('div');card.className='agenda-shift '+roleClassForShift(s);card.innerHTML=`<div class="agenda-time">${s.start}<br>${s.end}</div><div><strong><span class="role-dot ${roleClassForShift(s)}"></span>${s.open?'Open dienst':s.person}</strong><br><span class="small">${slotRoleOf(s)}${publicShiftNote(s)?' · '+publicShiftNote(s):''}</span></div><div class="row-actions"><button class="button" data-edit="${s._index}">Open</button>${s.open?`<button class="button green" data-assign="${s._index}">${isManager()?'Invullen':'Pak'}</button>`:''}${canRemoveShift(s)?`<button class="button danger" data-quickdelete="${s._index}">Weg</button>`:''}</div>`;body.appendChild(card)});grid.appendChild(box)})}else{grid.className='calendar';['Ma','Di','Wo','Do','Vr','Za','Zo'].forEach(h=>{const el=document.createElement('div');el.className='day-head';el.textContent=h;grid.appendChild(el)});dates.forEach(date=>{const div=document.createElement('div');div.className='cal-day '+(date.slice(0,7)!==selectedMonth()?'muted ':'')+(!shifts().some(s=>s.date===date&&!s.open)?'warning':'');div.innerHTML=`<strong>${date} · ${dayName(date)}</strong>`;vis.filter(s=>s.date===date).sort((a,b)=>a.start.localeCompare(b.start)).forEach(s=>{const pill=document.createElement('div');pill.className='shift-pill '+roleClassForShift(s);pill.innerHTML=`<strong>${slotRoleOf(s)} · ${s.open?'Open dienst':s.person}</strong><br>${s.start}-${s.end}${publicShiftNote(s)?'<br>'+publicShiftNote(s):''}`;pill.onclick=()=>openShiftEditor(s._index);div.appendChild(pill)});grid.appendChild(div)})}$$('[data-edit]').forEach(b=>b.onclick=()=>openShiftEditor(Number(b.dataset.edit)));$$('[data-claim]').forEach(b=>b.onclick=()=>claimShift(Number(b.dataset.claim)));$$('[data-assign]').forEach(b=>b.onclick=()=>quickAssignOpenShift(Number(b.dataset.assign)));$$('[data-quickdelete]').forEach(b=>b.onclick=()=>quickDeleteShift(Number(b.dataset.quickdelete)));$$('[data-prevday]').forEach(b=>b.onclick=()=>moveShiftDay(Number(b.dataset.prevday),-1));$$('[data-nextday]').forEach(b=>b.onclick=()=>moveShiftDay(Number(b.dataset.nextday),1));$$('[data-copyday]').forEach(b=>b.onclick=()=>copyShiftToNextDay(Number(b.dataset.copyday)))}
+function renderTable(){const tbody=$('#shiftRows');tbody.innerHTML='';visibleShifts().forEach(s=>{const cls=roleClassForShift(s);const tr=document.createElement('tr');tr.innerHTML=`<td>${s.date}</td><td>${dayName(s.date)}</td><td><span class="role-dot ${cls}"></span>${s.open?'Open dienst':s.person}</td><td>${s.open?'-':roleOf(s.person)}</td><td><strong>${slotRoleOf(s)}</strong></td><td>${s.start}</td><td>${s.end}</td><td>${fmt(hours(s.start,s.end))}</td><td>${publicShiftNote(s)}</td><td><div class="row-actions"><button class="button" data-edit="${s._index}">Open</button>${s.open?`<button class="button green" data-assign="${s._index}">${isManager()?'Invullen':'Pak dienst'}</button>`:''}${isManager()&&!s.open?`<button class="button blue" data-open="${s._index}">Openzetten</button>`:''}${canRemoveShift(s)?`<button class="button danger" data-quickdelete="${s._index}">Weg</button>`:''}</div></td>`;tbody.appendChild(tr)});$$('[data-edit]').forEach(b=>b.onclick=()=>openShiftEditor(Number(b.dataset.edit)));$$('[data-claim]').forEach(b=>b.onclick=()=>claimShift(Number(b.dataset.claim)));$$('[data-assign]').forEach(b=>b.onclick=()=>quickAssignOpenShift(Number(b.dataset.assign)));$$('[data-open]').forEach(b=>b.onclick=()=>makeShiftOpen(Number(b.dataset.open)));$$('[data-quickdelete]').forEach(b=>b.onclick=()=>quickDeleteShift(Number(b.dataset.quickdelete)))}
+function quickTimes(){const v=$('#quickShift').value;if(v==='custom')return;const parts=v.split('-');if(parts.length===2){$('#quickStart').value=parts[0];$('#quickEnd').value=parts[1]}}
+function addQuick(open=false){const person=$('#quickPerson').value;const s={date:$('#quickDate').value||selectedDate(),person:open||person==='__open__'?'':person,open:open||person==='__open__',slotRole:$('#quickSlotRole').value,start:$('#quickStart').value||'09:30',end:$('#quickEnd').value||'18:00',note:$('#quickNote').value.trim()};const all=shifts();all.push(s);$('#dateFilter').value=s.date;$('#monthFilter').value=s.date.slice(0,7);saveShifts(all,`${s.open?'Open dienst geplaatst':'Dienst toegevoegd'}: ${s.open?'open':s.person} op ${s.date}`)}
+function quickAssignOpenShift(i){
+  const all=shifts();
+  const s=all[i];
+  if(!s||!s.open)return;
+  if(!isManager())return claimShift(i);
+  const names=staff().map(p=>p.name);
+  const value=prompt('Vul medewerker in voor deze open dienst:\n'+names.join(', '), names.find(n=>roleOf(n)!=='Manager')||names[0]||'');
+  if(value===null)return;
+  const name=value.trim();
+  if(!name)return showToast('Geen naam ingevuld');
+  if(!names.includes(name))return showToast('Medewerker niet gevonden. Voeg deze eerst toe op de personeelspagina.');
+  all[i]={...s,open:false,person:name};
+  saveShifts(all,`Open dienst ingevuld door manager: ${name} op ${s.date} ${s.start}-${s.end}`,false);
+  notifyUser(name,`Je bent ingepland op ${s.date} van ${s.start}-${s.end}.`);
+  showToast('Open dienst toegewezen');
+}
+function openShiftEditor(i){const s=shifts()[i];if(!s)return;selectedShiftIndex=i;$('#editPanel').classList.add('show');$('#editDate').value=s.date;$('#editPerson').value=s.open?'__open__':s.person;$('#editSlotRole').value=slotRoleOf(s);$('#editStart').value=s.start;$('#editEnd').value=s.end;$('#editNote').value=publicShiftNote(s);$('#claimEdit').style.display=s.open&&!isManager()?'inline-flex':'none';$('#swapEdit').style.display=(!s.open&&s.person===currentUser.name&&!isManager())?'inline-flex':'none';$('#makeOpenEdit').style.display=isManager()&&!s.open?'inline-flex':'none';$('#deleteEdit').style.display=(isManager()||s.person===currentUser.name)?'inline-flex':'none';$('#editPerson').disabled=!isManager()&&(!s.open&&s.person!==currentUser.name);$('#editSlotRole').disabled=!isManager();$('#editDate').disabled=!isManager();$('#editStart').disabled=!isManager()&&s.person!==currentUser.name;$('#editEnd').disabled=!isManager()&&s.person!==currentUser.name;$('#editPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeEditor(){selectedShiftIndex=null;$('#editPanel').classList.remove('show')}
+function saveEditor(){if(selectedShiftIndex===null)return;const all=shifts();const old=all[selectedShiftIndex];if(!old)return;if(!isManager()&&!old.open&&old.person!==currentUser.name)return showToast('Je kunt alleen je eigen dienst aanpassen.');const person=$('#editPerson').value;const updated={date:$('#editDate').value,person:person==='__open__'?'':person,open:person==='__open__',slotRole:$('#editSlotRole').value,start:$('#editStart').value,end:$('#editEnd').value,note:$('#editNote').value};if(!isManager()&&old.open)return claimShift(selectedShiftIndex);all[selectedShiftIndex]=updated;const msg=`Rooster gewijzigd: ${old.open?'open':old.person} naar ${updated.open?'open':updated.person} op ${updated.date}`;saveShifts(all,msg,!isManager());if(isManager()&&!updated.open&&updated.person)notifyUser(updated.person,`Je dienst is bijgewerkt: ${updated.date} ${updated.start}-${updated.end}.`);closeEditor()}
+function deleteEditor(){if(selectedShiftIndex===null)return;const all=shifts();const rem=all[selectedShiftIndex];if(!rem)return;if(!isManager()&&rem.person!==currentUser.name)return showToast('Je kunt alleen je eigen dienst verwijderen.');all.splice(selectedShiftIndex,1);saveShifts(all,`Dienst verwijderd: ${rem.open?'open':rem.person} op ${rem.date}`,!isManager());closeEditor()}
+function claimShift(i){const all=shifts();const s=all[i];if(!s||!s.open)return;all[i]={...s,open:false,person:currentUser.name};saveShifts(all,`Open dienst ingevuld door ${currentUser.name}: ${s.date} ${s.start}-${s.end}`);notifyUser(currentUser.name,`Je hebt een open dienst gepakt op ${s.date} van ${s.start}-${s.end}.`);closeEditor();showToast('Open dienst gepakt')}
+function makeShiftOpen(i){if(!isManager())return;const all=shifts();const s=all[i];if(!s)return;all[i]={...s,person:'',open:true,note:(s.note? s.note+' · ':'')+'Opengezet door manager'};saveShifts(all,`Dienst opengezet door manager: ${s.person} op ${s.date}`,false);notifyUser(s.person,`Je dienst op ${s.date} ${s.start}-${s.end} is opengezet door een manager.`);showToast('Dienst opengezet')}
+function duplicateShift(){if(selectedShiftIndex===null)return;const s=shifts()[selectedShiftIndex];const all=shifts();all.push({...s,note:(s.note? s.note+' · ':'')+'kopie'});saveShifts(all,`Kopie gemaakt van dienst op ${s.date}`,!isManager());showToast('Kopie gemaakt')}
+function requestSwap(){if(selectedShiftIndex===null)return;const s=shifts()[selectedShiftIndex];if(!s||s.open)return;if(!isManager()&&s.person!==currentUser.name)return showToast('Je kunt alleen je eigen dienst ruilen');const reqs=swapRequests();const id=Date.now()+Math.random();reqs.unshift({id,shiftIndex:selectedShiftIndex,date:s.date,start:s.start,end:s.end,person:s.person,status:'open',createdBy:currentUser.name,time:new Date().toLocaleString('nl-NL')});saveSwapRequests(reqs.slice(0,80));notifyManagers(`Ruilverzoek: ${currentUser.name} wil de dienst van ${s.date} ${s.start}-${s.end} ruilen/openzetten.`);addLog(`Ruilverzoek aangemaakt voor ${s.date} door ${currentUser.name}`);showToast('Ruilverzoek naar managers gestuurd');closeEditor();renderAll()}
+function handleSwap(id,action){if(!isManager())return;const reqs=swapRequests();const r=reqs.find(x=>x.id==id);if(!r||r.status!=='open')return;if(action==='open'){const all=shifts();const idx=all.findIndex(s=>s.date===r.date&&s.start===r.start&&s.end===r.end&&s.person===r.person);if(idx>=0){all[idx]={...all[idx],person:'',open:true,note:(all[idx].note?all[idx].note+' · ':'')+'Opengezet na ruilverzoek'};save('ba6-shifts',all)}r.status='goedgekeurd';notifyUser(r.person,`Je ruilverzoek voor ${r.date} is goedgekeurd. De dienst staat nu open.`);addLog(`Ruilverzoek goedgekeurd en opengezet: ${r.person} ${r.date}`)}else{r.status='afgewezen';notifyUser(r.person,`Je ruilverzoek voor ${r.date} is afgewezen door manager.`);addLog(`Ruilverzoek afgewezen: ${r.person} ${r.date}`)}saveSwapRequests(reqs);renderAll()}
+
+function changePeriod(step){const mode=$('#viewMode').value;if(mode==='month'){const [y,m]=selectedMonth().split('-').map(Number);const d=new Date(y,m-1+step,1);$('#monthFilter').value=mkey(d);$('#dateFilter').value=iso(d)}else{const d=new Date(selectedDate()+'T12:00');d.setDate(d.getDate()+step*(mode==='week'?7:1));$('#dateFilter').value=iso(d);$('#monthFilter').value=mkey(d)}renderRoster()}
+function copyWeek(){if(!isManager())return;const base=new Date(selectedDate()+'T12:00');const monday=new Date(base);monday.setDate(base.getDate()-((base.getDay()+6)%7));const start=iso(monday);const endDate=new Date(monday);endDate.setDate(monday.getDate()+6);const end=iso(endDate);const copy=shifts().filter(s=>s.date>=start&&s.date<=end).map(s=>{const d=new Date(s.date+'T12:00');d.setDate(d.getDate()+7);return {...s,date:iso(d)}});saveShifts([...shifts(),...copy],`Week gekopieerd vanaf ${start}`,false)}
+function copyWeekStructure(){if(!isManager())return;const base=new Date(selectedDate()+'T12:00');const monday=new Date(base);monday.setDate(base.getDate()-((base.getDay()+6)%7));const start=iso(monday);const endDate=new Date(monday);endDate.setDate(monday.getDate()+6);const end=iso(endDate);const copy=shifts().filter(s=>s.date>=start&&s.date<=end).map(s=>{const d=new Date(s.date+'T12:00');d.setDate(d.getDate()+7);return {...s,date:iso(d),person:'',open:true,note:(s.note? s.note+' · ':'')+'structuur gekopieerd als open dienst'}});saveShifts([...shifts(),...copy],`Weekstructuur als open diensten gekopieerd vanaf ${start}`,false);showToast('Weekstructuur gekopieerd als open diensten')}
+function exportMonth(){const data=monthShifts($('#hoursMonth').value||selectedMonth());const rows=[['Datum','Dag','Medewerker','Rol','Start','Einde','Uren','Opmerking'],...data.map(s=>[s.date,dayName(s.date),s.open?'Open dienst':s.person,s.open?'-':roleOf(s.person),s.start,s.end,hours(s.start,s.end),publicShiftNote(s)])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bedrijfsapp-rooster-'+selectedMonth()+'.csv';a.click();URL.revokeObjectURL(a.href)}
+function renderHours(){
+  const m=$('#hoursMonth').value||selectedMonth();
+  const data=monthShifts(m).filter(s=>!s.open);
+  const summary={};
+  staff().forEach(p=>summary[p.name]={role:p.role,shifts:0,hours:0});
+  data.forEach(s=>{if(!summary[s.person])summary[s.person]={role:roleOf(s.person),shifts:0,hours:0};summary[s.person].shifts++;summary[s.person].hours+=hours(s.start,s.end)});
+  const total=data.reduce((a,s)=>a+hours(s.start,s.end),0);
+  const entries=Object.entries(summary).sort((a,b)=>b[1].hours-a[1].hours || a[0].localeCompare(b[0]));
+  $('#hoursCards').innerHTML=`<div class="card"><span>Totaal uren</span><strong>${fmt(total)}</strong></div><div class="card"><span>Diensten</span><strong>${data.length}</strong></div><div class="card"><span>Open diensten</span><strong>${monthShifts(m).filter(s=>s.open).length}</strong></div><div class="card"><span>Actieve medewerkers</span><strong>${entries.filter(([,x])=>x.hours>0).length}</strong></div>`;
+  $('#hoursRows').innerHTML=entries.map(([n,x])=>`<tr><td><strong>${n}</strong></td><td>${x.role}</td><td>${x.shifts} dienst(en)</td><td>${fmt(x.hours)}</td></tr>`).join('');
+  let list=$('#hoursMobileList');
+  if(!list){
+    const panel=document.querySelector('#uren .panel');
+    list=document.createElement('div');
+    list.id='hoursMobileList';
+    list.className='hours-summary-list panel-pad';
+    panel.parentNode.insertBefore(list,panel);
+  }
+  list.innerHTML=entries.map(([n,x])=>`<div class="hours-person-card"><strong>${n}</strong><span class="hours-total">${fmt(x.hours)}</span><span class="small">${x.role} · ${x.shifts} dienst(en)</span></div>`).join('');
+}
+function renderGuest(){
+  const date=$('#guestDate').value||iso(today);
+  $('#guestDate').value=date;
+  const weekday=dayName(date);
+  const t=cleanTemplates()[weekday]||[];
+  const done=load('ba6-clean-'+date,{});
+  const groups=[];
+  let current={title:'Algemeen',items:[]};
+  t.forEach((x,i)=>{
+    if(String(x).startsWith('__SECTION__:')){
+      if(current.items.length)groups.push(current);
+      current={title:x.replace('__SECTION__:',''),items:[]};
+    }else{
+      current.items.push({text:x,index:i});
+    }
+  });
+  if(current.items.length)groups.push(current);
+  const preferredOpen=['Dagtaken'];
+  const html=groups.length?`<div class="clean-accordion">${groups.map(g=>{
+    const total=g.items.length;
+    const completed=g.items.filter(item=>done[item.index]).length;
+    const isOpen=preferredOpen.some(name=>g.title.toLowerCase().includes(name.toLowerCase())) || completed<total;
+    return `<details class="clean-group" ${isOpen?'open':''}><summary><span>${g.title}</span><span class="progress">${completed}/${total}</span></summary><ul>${g.items.map(item=>`<li><label><input type="checkbox" data-i="${item.index}" ${done[item.index]?'checked':''}>${item.text}</label></li>`).join('')}</ul></details>`;
+  }).join('')}</div>`:'<li class="small">Nog geen taken voor deze dag.</li>';
+  $('#cleanList').outerHTML=`<div id="cleanList">${html}</div>`;
+  $$('#cleanList input').forEach(cb=>cb.onchange=()=>{const st=load('ba6-clean-'+date,{});st[cb.dataset.i]=cb.checked;save('ba6-clean-'+date,st);addLog(`Poetslijst bijgewerkt voor ${date}`);renderGuest()});
+  const meta=load('ba6-clean-meta-'+date,{});
+  $('#cleanName').value=meta.name||'';$('#cleanTime').value=meta.time||'';$('#cleanMorning').value=meta.morning||'';$('#cleanAfternoon').value=meta.afternoon||'';$('#cleanEvening').value=meta.evening||'';
+  const key='ba6-guest-note-'+date;$('#guestNote').value=localStorage.getItem(key)||'';$('#guestSaved').textContent=$('#guestNote').value?'Opmerking opgeslagen voor '+date:'';
+}
+
+/* v22 login/init repair: restored missing application tail after v21 mobile updates. */
+function renderStaff(){const tbody=$('#staffRows');tbody.innerHTML='';staff().forEach((p,i)=>{const editable=isManager()||p.name===currentUser.name;const roleLocked=managers.includes(p.name);const canRemove=isManager()&&!managers.includes(p.name);const tr=document.createElement('tr');tr.innerHTML=`<td><input value="${p.name}" ${isManager()&&!roleLocked?'':'disabled'}></td><td><select ${isManager()&&!roleLocked?'':'disabled'}><option ${p.role==='Bar'?'selected':''}>Bar</option><option ${p.role==='Manager'?'selected':''}>Manager</option></select></td><td><input value="${p.pin||''}" ${editable?'':'disabled'}></td><td><input value="${p.phone||''}" ${editable?'':'disabled'}></td><td><input type="number" value="${p.contract||0}" ${editable?'':'disabled'}></td><td><input value="${p.available||''}" ${editable?'':'disabled'}></td><td><input value="${p.notes||''}" ${editable?'':'disabled'}></td><td><button class="button danger" ${canRemove?'':'disabled'}>Verwijderen</button></td>`;tr.querySelectorAll('input,select').forEach(el=>el.onchange=()=>{const all=staff();const f=tr.querySelectorAll('input,select');const old=all[i].name;let role=roleLocked?'Manager':f[1].value;all[i]={name:f[0].value.trim()||old,role,pin:f[2].value.trim()||'0000',phone:f[3].value,contract:Number(f[4].value)||0,available:f[5].value,notes:f[6].value};save('ba6-staff',all);if(old!==all[i].name)save('ba6-shifts',shifts().map(s=>s.person===old?{...s,person:all[i].name}:s));if(currentUser.name===old){currentUser=all[i];localStorage.setItem('ba6-user',all[i].name)}addLog(`Personeelsgegevens aangepast: ${all[i].name}`);if(!isManager())notifyManagers(`Personeelsgegevens aangepast door ${currentUser.name}`);refreshOptions();renderAll()});tr.querySelector('button').onclick=()=>{const all=staff();const rem=all[i];if(!rem||managers.includes(rem.name))return;if(!confirm(rem.name+' verwijderen? Diensten van deze medewerker worden open gezet.'))return;all.splice(i,1);save('ba6-staff',all);save('ba6-shifts',shifts().map(s=>s.person===rem.name?{...s,person:'',open:true}:s));addLog(`Medewerker verwijderd: ${rem.name}`);refreshOptions();renderAll()};tbody.appendChild(tr)})}
+function renderGuest(){const date=$('#guestDate').value||iso(today);$('#guestDate').value=date;const weekday=dayName(date);const t=cleanTemplates()[weekday]||[];const done=load('ba6-clean-'+date,{});let html='';t.forEach((x,i)=>{if(String(x).startsWith('__SECTION__:')){html+=`<li class="clean-section-title">${x.replace('__SECTION__:','')}</li>`}else{html+=`<li><label><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}>${x}</label></li>`}});$('#cleanList').innerHTML=html||'<li class="small">Nog geen taken voor deze dag.</li>';$$('#cleanList input').forEach(cb=>cb.onchange=()=>{const st=load('ba6-clean-'+date,{});st[cb.dataset.i]=cb.checked;save('ba6-clean-'+date,st);addLog(`Poetslijst bijgewerkt voor ${date}`)});const meta=load('ba6-clean-meta-'+date,{});$('#cleanName').value=meta.name||'';$('#cleanTime').value=meta.time||'';$('#cleanMorning').value=meta.morning||'';$('#cleanAfternoon').value=meta.afternoon||'';$('#cleanEvening').value=meta.evening||'';const key='ba6-guest-note-'+date;$('#guestNote').value=localStorage.getItem(key)||'';$('#guestSaved').textContent=$('#guestNote').value?'Opmerking opgeslagen voor '+date:''}
+function renderPosts(){const m=$('#marketingMonth').value||selectedMonth();const ch=$('#marketingChannel').value;const filtered=posts().map((p,i)=>({...p,i})).filter(p=>p.date.slice(0,7)===m&&(ch==='Alle kanalen'||p.channel===ch));$('#postRows').innerHTML=filtered.map(p=>`<tr><td><input type="date" value="${p.date}" data-i="${p.i}" data-f="date"></td><td><select data-i="${p.i}" data-f="channel">${['Instagram','TikTok','Facebook','Nieuwsbrief','Website'].map(c=>`<option ${p.channel===c?'selected':''}>${c}</option>`).join('')}</select></td><td><input value="${p.title}" data-i="${p.i}" data-f="title"></td><td><select data-i="${p.i}" data-f="status">${['Idee','Ingepland','Geplaatst'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><input value="${p.note||''}" data-i="${p.i}" data-f="note"></td><td><button class="button danger" data-delpost="${p.i}">Weg</button></td></tr>`).join('')||'<tr><td colspan="6">Nog geen content in deze maand.</td></tr>';$$('[data-f]').forEach(el=>el.onchange=()=>{const all=posts();all[Number(el.dataset.i)][el.dataset.f]=el.value;save('ba6-posts',all);addLog('Marketing content aangepast');renderPosts()});$$('[data-delpost]').forEach(b=>b.onclick=()=>{const all=posts();const rem=all.splice(Number(b.dataset.delpost),1)[0];save('ba6-posts',all);addLog('Marketing content verwijderd: '+rem.title);renderPosts()})}
+function renderNotifications(){const list=relevantNotifications();let html=list.length?list.map(n=>`<li class="${notificationIsRead(n)?'':'unread'}"><strong>${n.time}</strong> · ${n.from}<br>${n.message}<div class="notification-actions"><button class="button green" data-readone="${n.id}">${notificationIsRead(n)?'Gezien':'Als gezien markeren'}</button></div></li>`).join(''):'<li>Geen meldingen.</li>';if(isManager()){const reqs=swapRequests().filter(r=>r.status==='open');if(reqs.length)html='<li><strong>Open ruilverzoeken</strong><br>'+reqs.map(r=>`${r.person} · ${r.date} ${r.start}-${r.end} <div class="notification-actions"><button class="button green" data-swapopen="${r.id}">Goedkeuren en openzetten</button><button class="button danger" data-swapdeny="${r.id}">Afwijzen</button></div>`).join('<hr>')+'</li>'+html}$('#notificationRows').innerHTML=html;$$('[data-readone]').forEach(b=>b.onclick=()=>markNotificationRead(b.dataset.readone));$$('[data-swapopen]').forEach(b=>b.onclick=()=>handleSwap(b.dataset.swapopen,'open'));$$('[data-swapdeny]').forEach(b=>b.onclick=()=>handleSwap(b.dataset.swapdeny,'deny'))}
+function renderLog(){const list=logs();$('#changeLog').innerHTML=list.map(l=>`<li><strong>${l.time}</strong> · ${l.user}<br>${l.action}</li>`).join('')||'<li>Nog geen logboek.</li>'}
+let defaultAgreementHtml='';
+function renderAgreementEditing(){
+  const grid=$('#agreementGrid');
+  if(!grid||!currentUser)return;
+  if(!defaultAgreementHtml)defaultAgreementHtml=grid.innerHTML;
+  const saved=localStorage.getItem('ba6-agreement-html');
+  if(saved&&!grid.dataset.loaded){grid.innerHTML=saved;grid.dataset.loaded='1'}
+  grid.setAttribute('contenteditable',isManager()?'true':'false');
+  grid.classList.toggle('editable-active',isManager());
+}
+function saveAgreementText(){
+  if(!isManager())return;
+  const grid=$('#agreementGrid');
+  if(!grid)return;
+  localStorage.setItem('ba6-agreement-html',grid.innerHTML);
+  addLog('Afsprakenteksten aangepast');
+  showToast('Teksten opgeslagen');
+}
+function resetAgreementText(){
+  if(!isManager())return;
+  const grid=$('#agreementGrid');
+  if(!grid)return;
+  localStorage.removeItem('ba6-agreement-html');
+  grid.innerHTML=defaultAgreementHtml;
+  grid.dataset.loaded='1';
+  addLog('Afsprakenteksten hersteld naar basisversie');
+  renderAgreementEditing();
+  showToast('Originele teksten hersteld');
+}
+
+function renderRoster(){if(!$('#quickDate').value)$('#quickDate').value=selectedDate();renderDashboard();renderWarnings();updateSeasonPanel();renderCalendar();renderTable();renderLog();}
+function renderAll(){renderAccess();renderDashboard();renderRoster();renderHours();renderStaff();renderGuest();renderPosts();renderNotifications();renderLog()}
+const screenText={start:['Welkom',''],rooster:['Rooster','Beheer het weekrooster, open diensten en roosterwijzigingen.'],uren:['Uren','Bekijk de maandtotalen per medewerker.'],personeel:['Personeel','Beheer medewerkers, rollen, pincodes en beschikbaarheid.'],afspraken:['Afspraken','Raadpleeg de geldende afspraken voor personeel en cursisten.'],gastheer:['Gastheer','Werk met de schoonmaaklijst, dagtaken en opmerkingen per datum.'],marketing:['Marketing','Plan content en acties per maand en kanaal.'],meldingen:['Meldingen','Bekijk roosterwijzigingen, ruilverzoeken, notificaties en het logboek.']};
+function openScreen(id){$$('.nav-button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));$$('.screen').forEach(s=>s.classList.remove('active'));$('#'+id).classList.add('active');$('#title').textContent=screenText[id][0];$('#subtitle').textContent=screenText[id][1];renderAll()}
+function init(){if(!localStorage.getItem('ba6-staff'))save('ba6-staff',defaultStaff);if(localStorage.getItem('ba6-clean-version')!=='v9'){save('ba6-clean-templates',cleanDefaults);localStorage.setItem('ba6-clean-version','v9')}if(!localStorage.getItem('ba6-clean-templates'))save('ba6-clean-templates',cleanDefaults);refreshOptions();$('#monthFilter').value=thisMonth();$('#hoursMonth').value=thisMonth();$('#marketingMonth').value=thisMonth();$('#dateFilter').value=iso(today);$('#quickDate').value=iso(today);$('#guestDate').value=iso(today);$('#allowOverlap').value=localStorage.getItem('ba6-overlap')||'ja';const u=localStorage.getItem('ba6-user');currentUser=staff().find(p=>p.name===u)||null;if(currentUser)$('#loginScreen').classList.add('hidden');renderAll()}
+$('#loginForm').onsubmit=e=>{e.preventDefault();const p=staff().find(x=>x.name===$('#loginPerson').value);if(p&&p.pin===$('#loginPin').value){currentUser=p;localStorage.setItem('ba6-user',p.name);$('#loginScreen').classList.add('hidden');$('#loginPin').value='';addLog('Ingelogd');openScreen('start');showToast('Ingelogd als '+p.name)}else $('#loginError').textContent='Pincode klopt niet.'};
+$('#logoutButton').onclick=()=>{localStorage.removeItem('ba6-user');currentUser=null;$('#loginScreen').classList.remove('hidden')};$$('.nav-button,.home-card,#start [data-screen]').forEach(b=>b.onclick=()=>openScreen(b.dataset.screen));
+['monthFilter','dateFilter','rosterPersonFilter','viewMode'].forEach(id=>$('#'+id).onchange=renderRoster);$('#allowOverlap').onchange=()=>{localStorage.setItem('ba6-overlap',$('#allowOverlap').value);renderRoster()};$('#prevPeriod').onclick=()=>changePeriod(-1);$('#nextPeriod').onclick=()=>changePeriod(1);$('#todayButton').onclick=()=>{$('#dateFilter').value=iso(today);$('#monthFilter').value=thisMonth();renderRoster()};$('#loadDemoWeek').onclick=loadDemoWeekRoster;$('#copyWeek').onclick=copyWeek;$('#copyWeekStructure').onclick=copyWeekStructure;$('#generateWeekOpen').onclick=generateWeekOpenShifts;$('#fillWeekTemplate').onclick=fillWeekTemplateWithSven;$('#removeGeneratedOpen').onclick=removeGeneratedOpenShifts;$('#exportMonth').onclick=exportMonth;$('#printPdf').onclick=()=>window.print();$('#quickShift').onchange=quickTimes;$('#quickAddShift').onclick=()=>addQuick(false);$('#quickOpenShift').onclick=()=>addQuick(true);$('#saveEdit').onclick=saveEditor;$('#deleteEdit').onclick=deleteEditor;$('#closeEdit').onclick=closeEditor;$('#claimEdit').onclick=()=>claimShift(selectedShiftIndex);$('#swapEdit').onclick=requestSwap;$('#makeOpenEdit').onclick=()=>makeShiftOpen(selectedShiftIndex);$('#duplicateEdit').onclick=duplicateShift;$('#hoursMonth').onchange=renderHours;
+$('#addStaff').onclick=()=>{if(!isManager())return;const name=$('#newStaffName').value.trim();if(!name)return showToast('Vul een naam in');const all=staff();if(all.some(p=>p.name.toLowerCase()===name.toLowerCase()))return showToast('Medewerker bestaat al');const item={name,role:$('#newStaffRole').value,pin:$('#newStaffPin').value.trim()||'0000',phone:$('#newStaffPhone').value.trim(),contract:Number($('#newStaffContract').value)||0,available:$('#newStaffAvailable').value.trim(),notes:$('#newStaffNotes').value.trim()};all.push(item);save('ba6-staff',all);['newStaffName','newStaffPin','newStaffPhone','newStaffContract','newStaffAvailable','newStaffNotes'].forEach(id=>$('#'+id).value='');$('#newStaffRole').value='Bar';addLog('Nieuwe medewerker toegevoegd: '+item.name);refreshOptions();renderAll()};
+$('#guestDate').onchange=renderGuest;$('#saveGuestMeta').onclick=()=>{const date=$('#guestDate').value;save('ba6-clean-meta-'+date,{name:$('#cleanName').value,time:$('#cleanTime').value,morning:$('#cleanMorning').value,afternoon:$('#cleanAfternoon').value,evening:$('#cleanEvening').value});addLog('Schoonmaak naam/tijdstip opgeslagen voor '+date);showToast('Naam/tijdstip opgeslagen')};$('#saveGuestNote').onclick=()=>{const date=$('#guestDate').value;localStorage.setItem('ba6-guest-note-'+date,$('#guestNote').value);addLog('Gastheer opmerking opgeslagen voor '+date);renderGuest()};$('#addCleanTask').onclick=()=>{if(!isManager())return;const date=$('#guestDate').value;const weekday=dayName(date);const text=$('#newCleanTask').value.trim();if(!text)return;const t=cleanTemplates();(t[weekday]||(t[weekday]=[])).push(text);save('ba6-clean-templates',t);$('#newCleanTask').value='';addLog('Poetstaak toegevoegd aan '+weekday);renderGuest()};
+$('#saveAgreementText').onclick=saveAgreementText;$('#resetAgreementText').onclick=resetAgreementText;
+$('#marketingMonth').onchange=renderPosts;$('#marketingChannel').onchange=renderPosts;$('#addPost').onclick=()=>{const all=posts();all.push({date:iso(today),channel:'Instagram',title:'Nieuwe post',status:'Idee',note:''});save('ba6-posts',all);addLog('Marketing content toegevoegd');renderPosts()};$('#markAllRead').onclick=()=>{const all=notes().map(n=>relevantNotifications().some(r=>r.id===n.id)?{...n,readBy:[...(new Set([...(n.readBy||[]),currentUser.name]))]}:n);save('ba6-notifications',all);renderAll()};$('#clearNotifications').onclick=()=>{if(!isManager())return;save('ba6-notifications',[]);addLog('Meldingen gewist');renderAll()};
+init();
+
+</script>
+
+<script id="minimal-v24-script">
+(function(){
+  document.body.classList.add('minimal-v24');
+  document.title='Indoorski Bedrijfsapp v24';
+  const $v=(s,r=document)=>r.querySelector(s);
+  const $$v=(s,r=document)=>Array.from(r.querySelectorAll(s));
+
+  function addGroupedScreens(){
+    const main=$v('main');
+    if(!main||$v('#team'))return;
+    const team=document.createElement('section');team.className='screen';team.id='team';team.innerHTML=`
+      <div class="minimal-grid">
+        <button class="minimal-card" type="button" data-go="uren"><strong>Uren</strong><span>Maandtotalen per medewerker.</span></button>
+        <button class="minimal-card" type="button" data-go="personeel"><strong>Personeel</strong><span>Medewerkers, rollen en beschikbaarheid.</span></button>
+      </div>`;
+    const taken=document.createElement('section');taken.className='screen';taken.id='taken';taken.innerHTML=`
+      <div class="minimal-grid">
+        <button class="minimal-card" type="button" data-go="gastheer"><strong>Gastheer</strong><span>Poetslijst en dagopmerkingen.</span></button>
+        <button class="minimal-card" type="button" data-go="marketing"><strong>Marketing</strong><span>Contentplanning per kanaal.</span></button>
+      </div>`;
+    const meer=document.createElement('section');meer.className='screen';meer.id='meer';meer.innerHTML=`
+      <div class="screen-link-list">
+        <div class="screen-link-row"><div><strong>Afspraken</strong><span>Personeel en cursisten.</span></div><button class="button" type="button" data-go="afspraken">Open</button></div>
+        <div class="screen-link-row"><div><strong>Meldingen</strong><span>Wijzigingen, acties en logboek.</span></div><button class="button" type="button" data-go="meldingen">Open</button></div>
+        <div class="screen-link-row"><div><strong>Export</strong><span>Maandexport en print.</span></div><button class="button" type="button" data-go="rooster" data-v24-export="1">Open rooster</button></div>
+      </div>`;
+    const ref=$v('#meldingen');
+    main.insertBefore(team, ref.nextSibling);main.insertBefore(taken, team.nextSibling);main.insertBefore(meer, taken.nextSibling);
+  }
+
+  function rebuildNav(){
+    const nav=$v('nav');if(!nav)return;
+    nav.innerHTML=`
+      <button class="nav-button active" data-screen="start" type="button">Vandaag</button>
+      <button class="nav-button" data-screen="rooster" type="button">Rooster</button>
+      <button class="nav-button" data-screen="team" type="button">Team</button>
+      <button class="nav-button" data-screen="taken" type="button">Taken</button>
+      <button class="nav-button" data-screen="meer" type="button">Meer</button>`;
+    nav.querySelectorAll('.nav-button').forEach(b=>b.onclick=()=>openScreen(b.dataset.screen));
+  }
+
+  function enrichScreenText(){
+    try{
+      screenText.start=['Vandaag',''];screenText.rooster=['Rooster',''];screenText.team=['Team',''];screenText.taken=['Taken',''];screenText.meer=['Meer',''];
+      screenText.uren=['Uren',''];screenText.personeel=['Personeel',''];screenText.afspraken=['Afspraken',''];screenText.gastheer=['Gastheer',''];screenText.marketing=['Marketing',''];screenText.meldingen=['Meldingen',''];
+    }catch(e){}
+  }
+
+  function wrapElement(el, summary, open=false, cls=''){
+    if(!el||el.closest('.v24-details'))return;
+    const d=document.createElement('details');d.className='v24-details '+cls;if(open)d.open=true;
+    const s=document.createElement('summary');s.textContent=summary;d.appendChild(s);
+    el.parentNode.insertBefore(d,el);d.appendChild(el);
+    return d;
+  }
+
+  function restructureRoster(){
+    const toolbar=$v('#rooster > .toolbar');wrapElement(toolbar,'Beheer',false,'v24-manage');
+    const quickPanel=$v('#quickDate')?.closest('.panel');
+    if(quickPanel&&!quickPanel.closest('.v24-details')){
+      const wrap=document.createElement('div');wrap.className='quick-wrap';quickPanel.parentNode.insertBefore(wrap,quickPanel);wrap.appendChild(quickPanel);wrapElement(wrap,'+ Dienst',false,'v24-quick');
+    }
+    const tablePanel=$v('#shiftRows')?.closest('.panel');
+    if(tablePanel&&!tablePanel.closest('.v24-details')){
+      const wrap=document.createElement('div');wrap.className='v24-table-wrap';tablePanel.parentNode.insertBefore(wrap,tablePanel);wrap.appendChild(tablePanel);wrapElement(wrap,'Tabel',false,'v24-table');
+    }
+    const filters=$v('#rooster > .filters'); if(filters && !$v('#v24-roster-tip')){const tip=document.createElement('div');tip.id='v24-roster-tip';tip.className='small';tip.textContent='Klik op een dienst om te wijzigen. Gebruik Beheer alleen voor extra acties.';filters.parentNode.insertBefore(tip,filters.nextSibling)}
+  }
+
+  function simplifyLabels(){
+    const map={loadDemoWeek:'Voorbeeldweek',copyWeek:'Kopieer week',copyWeekStructure:'Kopieer structuur',exportMonth:'Export',printPdf:'Print',generateWeekOpen:'Genereer open',fillWeekTemplate:'Basisweek',removeGeneratedOpen:'Wis gegenereerd',quickAddShift:'Toevoegen',quickOpenShift:'Open plaatsen',saveEdit:'Opslaan',deleteEdit:'Verwijder',closeEdit:'Sluit',makeOpenEdit:'Openzetten',duplicateEdit:'Kopieer'};
+    Object.entries(map).forEach(([id,t])=>{const el=$v('#'+id);if(el)el.textContent=t});
+  }
+
+  function wireGroupedButtons(){
+    $$v('[data-go]').forEach(b=>{b.onclick=()=>{openScreen(b.dataset.go); if(b.dataset.v24Export){const d=$v('.v24-details.v24-manage'); if(d)d.open=true;}}});
+  }
+
+  const oldRenderCalendar = typeof renderCalendar==='function' ? renderCalendar : null;
+  if(oldRenderCalendar){
+    renderCalendar=function(){
+      oldRenderCalendar();
+      $$v('.week-shift-card').forEach(card=>{
+        if(!$v('.v24-action-hint',card)){
+          const hint=document.createElement('div');hint.className='v24-action-hint';hint.textContent='Klik om te wijzigen';card.appendChild(hint);
+        }
+        const strong=$v('.topline strong',card);
+        if(strong && /Open dienst/i.test(strong.textContent)) strong.innerHTML='<span class="v24-open-label">Open</span>';
+      });
+    }
+  }
+
+  addGroupedScreens();rebuildNav();enrichScreenText();restructureRoster();simplifyLabels();wireGroupedButtons();
+  // Heractiveer de startpagina in de nieuwe nav zonder data te resetten.
+  try{openScreen('start')}catch(e){}
+})();
+</script>
+
+
+<script id="v26-overview-script">
+(function(){
+  const $v26=(s,r=document)=>r.querySelector(s);
+  const $$v26=(s,r=document)=>[...r.querySelectorAll(s)];
+  function tomorrowIso(){const d=new Date();d.setDate(d.getDate()+1);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+  function datesWithMyShift(){try{return new Set(shifts().filter(s=>currentUser&&s.person===currentUser.name).map(s=>s.date))}catch(e){return new Set()}}
+  function annotateMyDays(){
+    const mine=datesWithMyShift();
+    $$v26('.week-day-row').forEach(row=>{const date=($v26('.opening',row)?.textContent||'').trim().slice(0,10);row.classList.toggle('my-shift-day',mine.has(date));});
+    $$v26('.mobile-week-day').forEach(day=>{const meta=$v26('.mobile-day-meta',day)?.textContent||'';const m=meta.match(/\d{4}-\d{2}-\d{2}/);const date=m?m[0]:'';day.classList.toggle('my-shift-day',mine.has(date));});
+    $$v26('.cal-day').forEach(day=>{const m=($v26('strong',day)?.textContent||'').match(/\d{4}-\d{2}-\d{2}/);day.classList.toggle('my-shift-day',!!m&&mine.has(m[0]));});
+    $$v26('.agenda-day').forEach(day=>{const m=($v26('.agenda-head',day)?.textContent||'').match(/\d{4}-\d{2}-\d{2}/);day.classList.toggle('my-shift-day',!!m&&mine.has(m[0]));});
+    $$v26('[data-card],.week-shift-card,.agenda-shift,.shift-pill').forEach(card=>{
+      let idx=card.dataset.card||card.dataset.index;
+      if(idx===undefined){const btn=$v26('[data-edit]',card); if(btn)idx=btn.dataset.edit;}
+      const s=idx!==undefined?shifts()[Number(idx)]:null;
+      card.classList.toggle('is-mine',!!(s&&currentUser&&s.person===currentUser.name));
+    });
+  }
+  function openTodayAndTomorrowOnly(){
+    const todayIso=(typeof iso==='function'&&typeof today!=='undefined')?iso(today):new Date().toISOString().slice(0,10);
+    const tomorrow=tomorrowIso();
+    let opened=0;
+    $$v26('.mobile-week-day').forEach(day=>{
+      const meta=$v26('.mobile-day-meta',day)?.textContent||'';
+      const m=meta.match(/\d{4}-\d{2}-\d{2}/);
+      const date=m?m[0]:'';
+      const shouldOpen=date===todayIso||date===tomorrow;
+      day.open=shouldOpen;
+      if(shouldOpen)opened++;
+    });
+    if(!opened){const first=$v26('.mobile-week-day'); if(first)first.open=true;}
+  }
+  function compactRosterButtons(){
+    $$v26('[data-assign]').forEach(b=>{b.textContent='✓';b.title='Dienst invullen of pakken';b.setAttribute('aria-label','Dienst invullen of pakken')});
+    $$v26('[data-edit]').forEach(b=>{if(b.textContent.trim()==='Open')b.textContent='✎';b.title='Bewerken';b.setAttribute('aria-label','Bewerken')});
+    $$v26('[data-quickdelete]').forEach(b=>{b.textContent='×';b.title='Verwijderen';b.setAttribute('aria-label','Verwijderen')});
+    $$v26('[data-prevday]').forEach(b=>{b.textContent='←';b.title='Dag terug'});
+    $$v26('[data-nextday]').forEach(b=>{b.textContent='→';b.title='Dag verder'});
+  }
+  function tuneQuickAdd(){
+    const quick=$v26('.v24-details.v24-quick');
+    if(quick){const s=$v26('summary',quick); if(s)s.textContent='Dienst toevoegen'; quick.open=false; quick.style.display=(typeof isManager==='function'&&isManager())?'':'none';}
+  }
+  function ensureMoreScreen(){
+    const meer=$v26('#meer');
+    if(meer){
+      meer.innerHTML=`<div class="screen-link-list">
+        <div class="screen-link-row"><div><strong>Personeel</strong><span>Medewerkers, rollen, pincodes en beschikbaarheid.</span></div><button class="button" type="button" data-go="personeel">Open</button></div>
+        <div class="screen-link-row"><div><strong>Afspraken</strong><span>Personeel en cursisten.</span></div><button class="button" type="button" data-go="afspraken">Open</button></div>
+        <div class="screen-link-row"><div><strong>Marketing</strong><span>Contentplanning per kanaal.</span></div><button class="button" type="button" data-go="marketing">Open</button></div>
+        <div class="screen-link-row"><div><strong>Meldingen</strong><span>Wijzigingen, ruilverzoeken en logboek.</span></div><button class="button" type="button" data-go="meldingen">Open</button></div>
+      </div>`;
+    }
+    $$v26('[data-go]').forEach(b=>b.onclick=()=>openScreen(b.dataset.go));
+  }
+  function rebuildMainNav(){
+    const nav=$v26('aside nav'); if(!nav)return;
+    nav.innerHTML=`
+      <button class="nav-button active" data-screen="start" type="button">Welkom</button>
+      <button class="nav-button" data-screen="rooster" type="button">Rooster</button>
+      <button class="nav-button" data-screen="uren" type="button">Uren</button>
+      <button class="nav-button" data-screen="gastheer" type="button">Gastheer</button>
+      <button class="nav-button" data-screen="meer" type="button">Meer</button>`;
+    nav.querySelectorAll('.nav-button').forEach(b=>b.onclick=()=>openScreen(b.dataset.screen));
+  }
+  function ensureBottomNav(){
+    let nav=$v26('#mobileBottomNav');
+    if(!nav){
+      nav=document.createElement('nav');nav.id='mobileBottomNav';nav.className='mobile-bottom-nav';
+      nav.innerHTML=`
+        <button class="nav-button" data-screen="start" type="button">Home</button>
+        <button class="nav-button" data-screen="rooster" type="button">Rooster</button>
+        <button class="nav-button" data-screen="uren" type="button">Uren</button>
+        <button class="nav-button" data-screen="gastheer" type="button">Gastheer</button>
+        <button class="nav-button" data-screen="meer" type="button">Meer</button>`;
+      document.body.appendChild(nav);
+    }
+    nav.querySelectorAll('.nav-button').forEach(b=>b.onclick=()=>openScreen(b.dataset.screen));
+  }
+  function enhanceHours(){const uren=$v26('#uren'); if(uren)uren.classList.add('v26-simple-hours');}
+  function refreshV26(){ensureMoreScreen();rebuildMainNav();ensureBottomNav();tuneQuickAdd();enhanceHours();annotateMyDays();openTodayAndTomorrowOnly();compactRosterButtons();}
+  const oldRenderCalendar=typeof renderCalendar==='function'?renderCalendar:null;
+  if(oldRenderCalendar){renderCalendar=function(){oldRenderCalendar();annotateMyDays();openTodayAndTomorrowOnly();compactRosterButtons();};}
+  const oldRenderHours=typeof renderHours==='function'?renderHours:null;
+  if(oldRenderHours){renderHours=function(){oldRenderHours();enhanceHours();};}
+  const oldRenderAccess=typeof renderAccess==='function'?renderAccess:null;
+  if(oldRenderAccess){renderAccess=function(){oldRenderAccess();tuneQuickAdd();};}
+  const oldOpenScreen=typeof openScreen==='function'?openScreen:null;
+  if(oldOpenScreen){openScreen=function(id){oldOpenScreen(id);refreshV26();$$v26('.mobile-bottom-nav .nav-button, aside nav .nav-button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));};}
+  try{screenText.start=['Welkom',''];screenText.rooster=['Rooster',''];screenText.uren=['Uren',''];screenText.gastheer=['Gastheer',''];screenText.meer=['Meer',''];}catch(e){}
+  refreshV26();
+})();
+</script>
+
+</body>
+</html>
